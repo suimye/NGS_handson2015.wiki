@@ -6,7 +6,7 @@
 2. ソフトウェアの実行では、実習生のPC環境によって動作しない事があります。森岡が動作を保証するものではありません。ソフトウェアの動作についてはソフトウェアの開発者に聴くことが重要です。
 3. 遅れても焦らずに。まずは講師のデモ・レクチャーを聴いた後に時間を与えますので、その時に周りに聴いたり、先生方に聴いて進むようにしてください。
 
-
+----
 ### 1. ChIP-seq解析の流れ 
 ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行います。実習の詳しい解説は講義をご参照ください。
 
@@ -16,7 +16,7 @@ ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行い
 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 5. Peak 領域の意味付けと統合解析
 
-
+----
 ### 2. データの取得とクオリティチェック 
 
 
@@ -37,10 +37,11 @@ c^Wc`^BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
 1つのsequenced readにつき
 
 ####Phred scoreに基づくsequencing qualityのチェックをしてみよう
-#重要なことはディレクトリを作ること
-####biolinux8に付いているfastqcコマンドを使って、クオリティをcheckする。
+重要なことはディレクトリを作ること
 
+####biolinux8に付いているfastqcコマンドを使って、クオリティをcheckする。
 まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
+
 ```
 mkdir out141121/
 fastqc -o out141121/ testDataCtrl.fastq
@@ -50,7 +51,6 @@ fastqc -o out141121/ testDataExp.fastq
 
 出力例
 ```
-
 [morioka@saty ~]$ fastqc -o out141121/ testDataExp.fastq
 Started analysis of testDataEx.fastq
 Approx 5% complete for testDataEx.fastq
@@ -65,11 +65,16 @@ Approx 45% complete for testDataEx.fastq
 Approx 50% complete for testDataEx.fastq
 Approx 55% complete for testDataEx.fastq
 Approx 60% complete for testDataEx.fastq
-
+......
 ```
+
 結果のhtmlファイルをダウンロードして中身をみてみる。
 
-
+----
 ### 3. ゲノムへのマッピング
+
+----
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
+
+----
 ### 5. Peak 領域の意味付けと統合解析
