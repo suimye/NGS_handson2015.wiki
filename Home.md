@@ -68,11 +68,9 @@ Approx 60% complete for testDataEx.fastq
 
 ```
 結果のhtmlファイルをダウンロードして中身をみてみる。
-
-
+![ate](https://drive.google.com/thumbnail?id=0B4oXGzAZTVKeSFZpTFNNcHlRSmM&authuser=0&v=1437913872117&sz=w2556-h1326)
 
 
 ### 3. ゲノムへのマッピング
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 ### 5. Peak 領域の意味付けと統合解析
-
