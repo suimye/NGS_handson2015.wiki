@@ -20,6 +20,9 @@ ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行い
 ### 2. データの取得とクオリティチェック 
 論文から、GSEナンバーをcheck。GEOへアクセスして検索する。
 今回は、iPS細胞の2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）からOct4のChIP-seqデータに興味をもったと仮定して、データを取得してみよう。
+論文は、次のようなものである。
+[![Gyazo](http://i.gyazo.com/7c5cbbc731f0cecf4aabbede890d4214.png)](http://gyazo.com/7c5cbbc731f0cecf4aabbede890d4214)
+
 まずはNCBIの遺伝子発現オムニバスGEO, GEOのデータセット検索にアクセスしてみる。
 [http://www.ncbi.nlm.nih.gov/gds/](http://www.ncbi.nlm.nih.gov/gds/)
 検索対象をGEO Datasetsになっていることを確認して、検索キーワードをiPS Oct4などで検索してみる。
