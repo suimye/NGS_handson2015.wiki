@@ -18,9 +18,13 @@ ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行い
 
 ----
 ### 2. データの取得とクオリティチェック 
+論文から、GSEナンバーをcheck。GEOへアクセスして検索する。
+[http://www.ncbi.nlm.nih.gov/gds/](http://www.ncbi.nlm.nih.gov/gds/)
 
 
-####head commandの復習: 中身をheadコマンドで確認してみると
+fastqファイルを取得したら、shell環境で念のために中身のデータを確認してみる。
+
+head commandの復習: 中身をheadコマンドで確認してみると
 
 ```
 [morioka@saty ~]$ head testDataCtrl.fastq
