@@ -20,9 +20,59 @@ ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行い
 ### 2. データの取得とクオリティチェック 
 
 
+####head commandの復習: 中身をheadコマンドで確認してみると
+
+```
+[morioka@saty ~]$ head testDataCtrl.fastq
+@MARPLE:1:100:1000:247#0/1
+CCCATTTCCATCTTAACTTTCTTTTTCAATGCCAGT
++
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+@MARPLE:1:100:1001:335#0/1
+GGTTGAAGGAGAAAGACAGACTGGCAGAGAGGCACA
++
+c^Wc`^BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+@MARPLE:1:100:1001:715#0/1
+```
+1つのsequenced readにつき
+
+####Phred scoreに基づくsequencing qualityのチェックをしてみよう
+#重要なことはディレクトリを作ること
+####biolinux8に付いているfastqcコマンドを使って、クオリティをcheckする。
+
+まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
+```
+mkdir out141121/
+fastqc -o out141121/ testDataCtrl.fastq
+fastqc -o out141121/ testDataExp.fastq
+```
+
+
+出力例
+```
+
+[morioka@saty ~]$ fastqc -o out141121/ testDataExp.fastq
+Started analysis of testDataEx.fastq
+Approx 5% complete for testDataEx.fastq
+Approx 10% complete for testDataEx.fastq
+Approx 15% complete for testDataEx.fastq
+Approx 20% complete for testDataEx.fastq
+Approx 25% complete for testDataEx.fastq
+Approx 30% complete for testDataEx.fastq
+Approx 35% complete for testDataEx.fastq
+Approx 40% complete for testDataEx.fastq
+Approx 45% complete for testDataEx.fastq
+Approx 50% complete for testDataEx.fastq
+Approx 55% complete for testDataEx.fastq
+Approx 60% complete for testDataEx.fastq
+
+```
+結果のhtmlファイルをダウンロードして中身をみてみる。
+
+
+
 
 ### 3. ゲノムへのマッピング
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 ### 5. Peak 領域の意味付けと統合解析
-
 
