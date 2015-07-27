@@ -71,7 +71,7 @@ URL下段には、Download familyや、Supplemental filesとして色々なデ�
 #SRRナンバーのURLをコピー (wget利用する、NCBI toolkitを使う)
 wget -nd ftp://ftp-trace.ncbi.nlm.nih.gov/sra/sra-instant/reads/ByExp/sra/SRX%2FSRX130%2FSRX130060/SRR445816/SRR445816.sra
 #ダウンロード後に、sraファイルを解凍する。
-fastq-dump　SRR445816.sra &
+fastq-dump　SRR445816.sra 
 
 2. SRRナンバーを引き出してfastq-dump -Aを利用する(NCBI toolkitだけを使う、低速)
 fastq-dump -A SRR445816.sra
@@ -85,7 +85,7 @@ fastq-dump -A SRR445816.sra
 という流れでアクセスすることで、ある研究 -> 個々のデータのGEO登録ナンバー =>NGSファイルの個々のナンバーまで到達すると得られるということです。
 
 ---
-
+##今回のデータの取得とクオリティcheck
 
 
 fastqファイルを取得したら、shell環境で念のために中身のデータを確認してみる。
@@ -109,7 +109,7 @@ c^Wc`^BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
 ####Phred scoreに基づくsequencing qualityのチェックをしてみよう
 重要なことはディレクトリを作ること
 
-####biolinux8に付いているfastqcコマンドを使って、クオリティをcheckする。
+####fastqcコマンドを使って、クオリティをcheckする。
 まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
 
 ```
@@ -120,6 +120,7 @@ fastqc -o out141121/ testDataExp.fastq
 
 
 出力例
+
 ```
 [morioka@saty ~]$ fastqc -o out141121/ testDataExp.fastq
 Started analysis of testDataEx.fastq
@@ -140,8 +141,158 @@ Approx 60% complete for testDataEx.fastq
 
 結果のhtmlファイルをダウンロードして中身をみてみる。
 
+####fastqx_toolkitを使ったQCフィルタリング
+QV>=20以上が80%あるreadを残す
+
+```
+fastq_quality_filter -q 20 -p 80 -Q33 -i testDataExp.fastq -o testDataExp.q1.fastq
+```
+
+先ほどと同様に品質評価を行い、filtering前とfiltering後を比較してみる。
+
+```
+fastqc -o q1out141121/ testDataCtrl.q1.fastq
+fastqc -o q1out141121/ testDataExp.q1.fastq
+
+```
+
+
 ----
-### 3. ゲノムへのマッピング
+### 3. bowtiteを使ったゲノムへのマッピング
+
+```
+bowtie2 –x hg19 –q test1.q1.fastq -N 0 –S test1.sam
+
+```
+重要なオプションの解説
+
+```
+-x: 参照するゲノムを指定。bowtie2用のインデックス化されたゲノムが必要
+-q: 入力配列。fastq形式（.fqか.fastq）
+-S: アライメント後の出力ファイル名の指定
+-p: 利用するスレッド数
+--un: ゲノムにアライメントされなかったfastqファイルを出力するファイル
+
+-5: 5'からトリムする場合の塩基数
+-3: 3'からトリムする場合の塩基数
+--qc-filter: fastqファイルのPhred Scoreに基づくfiltering (先にqc filteringしていない場合に用いる）
+-r: pair-end readのアライメントを行う時に
+
+
+
+```
+
+
+出力結果
+```
+381587 reads; of these:
+  381587 (100.00%) were unpaired; of these:
+    3334 (0.87%) aligned 0 times
+    368620 (96.60%) aligned exactly 1 time
+    9633 (2.52%) aligned >1 times
+99.13% overall alignment rate
+```
+
+#####samファイルの中身を覗いてみてみよう。
+
+```
+head
+```
+
+
+The SAMファイルの情報一覧:
+
+ - Read Name
+ - SAM flag
+ - chromosome (if read is has no alignment, there will be a "*" here)position (1-based index, "left end of read")
+ - MAPQ (マッピングクオリティ, 0=non-unique, >10 probably unique)
+ - CIGAR string (insertion (i.e. introns)がリードの中にあるか否かなどに重要。例えば、splicing junctionの決定などにも利用)
+ - Name of mate (mate pair information for paired-end sequencing, often "=")
+ - Position of mate (mate pair information)
+ - Template length (always zero for me)
+ - Read Sequence
+ - Read Quality
+ - Program specific Flags (i.e. HI:i:0, MD:Z:66G6, etc.)
+
+
+####XSの情報を使って、データをクレンジング
+ゲノムに複数アライメントされうるreadは、どこのゲノム領域を読んだ配列か不確かなので、不確かな情報は除外しておく。
+
+```
+#クレンジングする前
+wc uni.sam
+25003
+
+#2カ所以上でmappingされるreadの数
+grep “XS” uni.sam > multi.sam 
+wc multi.sam
+2515
+
+#multi-mappedを除く。
+cat grep -v “XS” uni.sam > uq.sam
+
+```
+
+
+####samからbamファイルへの変換
+samファイルのバイナリー形式であるbamファイルへ変換する。
+
+
+```
+samtools view -b -S Exp.sam >Exp.bam
+samtools sort -m 1000000000 Exp.bam Exp.sort
+
+samtools view -b -S Ctrl.sam >Ctrl.bam
+samtools sort -m 1000000000 Ctrl.bam Ctrl.sort
+
+#中間ファイルを消しておく
+rm Exp.sam Exp.bam Ctrl.sam Ctrl.bam
+
+```
+
+#####Picard-toolsを使ったPCR duplicatesの除去
+
+```
+
+java -jar MarkDuplicates.jar INPUT=$fastq_name.sort.bam OUTPUT=$fastq_name.drm.bam METRICS_FILE=$fastq_name.out.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
+
+```
+####bamファイルから、ゲノム上のrepeat領域を除く
+ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
+
+```
+intersectBed -abam $fastq_name.drm.bam -b ~/database/hg19_rmsk.bed -v > $fastq_name.drm.rmsk.bed
+
+```
+
+再びbamファイルへ戻す。
+```
+ "bedToBam -g ~/tools/BEDTools-Version-2.16.2/genomes/mouse.mm9.genome -i $fastq_name.drm.rmsk.bed > $fastq_name.drm.rmsk.bam"
+```
+
+
+----
+
+
+##4. アライメント後のデータの可視化
+###データをUCSC genome browserで見る
+
+```
+genomeCoverageBed -ibam Exp.sort.bam -bg -trackline -trackopts 'name=“Exp” color=250,0,0' > exp.bedGraph
+genomeCoverageBed -ibam Ctrl.sort.bam -bg -trackline -trackopts 'name=“Ctrl” color=200,50,4' > ctrl.bedGraph
+```
+
+1. 保存したexp.bedGraphをUCSCゲノムブラウザーにimportする
+2. FileZillaでデスクトップへダウンロードする。
+3. http://genome.ucsc.edu/
+4. mm10のゲノムトラック
+5. http://genome.ucsc.edu/cgi-bin/hgTracks?db=mm10
+6. manageCustomTracksを選択
+7. add custom tracksでbedGraphファイルを選択
+8. submitする
+9. 染色体を19番に変更する
+
+
 
 ----
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
