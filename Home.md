@@ -29,8 +29,8 @@ google driveに置いてあります。
 
 ```
 #ヒトゲノム配列（hg19の染色体17番のデータ）
-mv ~/Downloads/hg19_ch17.zip ./
-unzip hg19_ch17.zip
+mv ~/Downloads/hg19_chr17.zip ./
+unzip hg19_chr17.zip
 
 mv ~/Downloads/sample.fastq.gz ./
 gzip -d sample.fastq.gz
@@ -129,75 +129,94 @@ fastqファイルを取得したら、shell環境で念のために中身のデ�
 head commandの復習: 中身をheadコマンドで確認してみると
 
 ```
-[morioka@saty ~]$ head testDataCtrl.fastq
-@MARPLE:1:100:1000:247#0/1
-CCCATTTCCATCTTAACTTTCTTTTTCAATGCCAGT
+iu@bio[tutorial150806] head sample.fastq           [11:36午後]
+@SRR445816.18948743 HWUSI-EAS366_145:3:39:5673:1812/1
+ACTCCTGCCTCAGGTGATCCATCCGCCTCAGCCTCT
 +
-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
-@MARPLE:1:100:1001:335#0/1
-GGTTGAAGGAGAAAGACAGACTGGCAGAGAGGCACA
+BDGGG@GDGGBG@DDE@ABFGGGB<CFEAE<:???=
+@SRR445816.28703832 HWUSI-EAS366_145:3:61:8637:6699/1
+ACTGACTCAAATGTTAATCTCCTTTGGCAACACTCT
 +
-c^Wc`^BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
-@MARPLE:1:100:1001:715#0/1
+IIIIIIIIIIIIIIIIIIIIIIEIIIIIIIIIIIII
+@SRR445816.43211059 HWUSI-EAS366_145:3:94:3572:7097/1
+TAAGCCCCTTCTCTTAGGATTTATAACCTCATCACT
 ```
-1つのsequenced readにつき
+
 
 ####Phred scoreに基づくsequencing qualityのチェックをしてみよう
-重要なことはディレクトリを作ること
 
 ####fastqcコマンドを使って、クオリティをcheckする。
 まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
 
 ```
-mkdir out141121/
-fastqc -o out141121/ testDataCtrl.fastq
-fastqc -o out141121/ testDataExp.fastq
+mkdir sample_qcout/
+fastqc -o sample_qcout/ sample.fastq
+
+mkdir input_qcount/
+fastqc -o input_qcout/ input.fastq
+
 ```
 
 
 出力例
 
 ```
-[morioka@saty ~]$ fastqc -o out141121/ testDataExp.fastq
-Started analysis of testDataEx.fastq
-Approx 5% complete for testDataEx.fastq
-Approx 10% complete for testDataEx.fastq
-Approx 15% complete for testDataEx.fastq
-Approx 20% complete for testDataEx.fastq
-Approx 25% complete for testDataEx.fastq
-Approx 30% complete for testDataEx.fastq
-Approx 35% complete for testDataEx.fastq
-Approx 40% complete for testDataEx.fastq
-Approx 45% complete for testDataEx.fastq
-Approx 50% complete for testDataEx.fastq
-Approx 55% complete for testDataEx.fastq
-Approx 60% complete for testDataEx.fastq
+iu@bio[tutorial150806] fastqc -o sample_qcout/ sample.fastq
+Started analysis of sample.fastq
+Approx 5% complete for sample.fastq
+Approx 10% complete for sample.fastq
+Approx 15% complete for sample.fastq
+Approx 20% complete for sample.fastq
+Approx 25% complete for sample.fastq
+Approx 30% complete for sample.fastq
+Approx 35% complete for sample.fastq
+Approx 40% complete for sample.fastq
+Approx 45% complete for sample.fastq
+Approx 50% complete for sample.fastq
+Approx 55% complete for sample.fastq
+Approx 60% complete for sample.fastq
+Approx 65% complete for sample.fastq
+Approx 70% complete for sample.fastq
+Approx 75% complete for sample.fastq
+Approx 80% complete for sample.fastq
+Approx 85% complete for sample.fastq
+Approx 90% complete for sample.fastq
+Approx 95% complete for sample.fastq
+Approx 100% complete for sample.fastq
+Analysis complete for sample.fastq
+iu@bio[tutorial150806]
 ......
 ```
 
-結果のhtmlファイルをダウンロードして中身をみてみる。
+結果のhtmlファイルをみてみる。
+
+
+
+
 
 ####fastqx_toolkitを使ったQCフィルタリング
 QV>=20以上が80%あるreadを残す
 
 ```
-fastq_quality_filter -q 20 -p 80 -Q33 -i testDataExp.fastq -o testDataExp.q1.fastq
+fastq_quality_filter -q 20 -p 80 -Q33 -i sample.fastq -o sample.q1.fastq
 ```
 
 先ほどと同様に品質評価を行い、filtering前とfiltering後を比較してみる。
 
 ```
-fastqc -o q1out141121/ testDataCtrl.q1.fastq
-fastqc -o q1out141121/ testDataExp.q1.fastq
+mkdir sample_q1_qcout/
+mkdir input_q1_qcout/
+fastqc -o sample_q1_qcout/ sample.q1.fastq
+fastqc -o input_q1_qcout/ input.q1.fastq
 
 ```
 
 
 ----
-### 3. bowtiteを使ったゲノムへのマッピング
+### 3. bowtie2を使ったゲノムへのマッピング
 
 ```
-bowtie2 –x hg19 –q test1.q1.fastq -N 0 –S test1.sam
+bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq > sample.sam
 
 ```
 重要なオプションの解説
