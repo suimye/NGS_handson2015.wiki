@@ -12,11 +12,10 @@
 
 ---
 
-ファイル [nazo.fastq.gz](https://drive.google.com/open?id=0B4oXGzAZTVKeLUdEcng2V0t1Vm8)は、ヒトの細胞を由来とするChIP-seqデータである。実習および講義で教わる操作および独自のアイディアで、このChIP-seqデータの転写因子名を調べよ
+ファイル [nazo.fastq.gz](https://drive.google.com/open?id=0B4oXGzAZTVKeMkswRHUxbVc1akE)は、ヒトの細胞を由来とするChIP-seqデータである。実習および講義で教わる操作および独自のアイディアで、このChIP-seqデータの転写因子名を調べよ
 
 ---
 
 ####ヒント
 - 実習３時限目にて、ヒントを公開します。
-
 
