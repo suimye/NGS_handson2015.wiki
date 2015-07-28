@@ -247,24 +247,20 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
     1550235 (25.15%) aligned exactly 1 time
     4614272 (74.85%) aligned >1 times
 100.00% overall alignment rate
-iu@bio[tutorial150806] head sample.sam           [12:12午前]
+```
+#####samファイルの中身を覗いてみてみよう。
+先頭から五行表示
+```
+iu@bio[tutorial150806] head -n5 sample.sam           [12:12午前]
+```
+```
 @HD	VN:1.0	SO:unsorted
 @SQ	SN:chr17	LN:81195210
 @PG	ID:bowtie2	PN:bowtie2	VN:2.2.4	CL:"/usr/bin/../lib/bowtie2/bin/bowtie2-align-s --wrapper basic-0 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq"
 SRR445816.15448471	0	chr17	5102645	1	36M	*0	0	CTCCCAGGCTGGAGTGCAGTGGTGCAATCTTGGCTC	HHHHHHHHHHHHHGHHHHFGGGCGGHHHHHHHHHHH	AS:i:0	XS:i:0	XN:i:0	XM:i:0	XO:i:0	XG:i:0	NM:i:0	MD:Z:36	YT:Z:UU
 SRR445816.28703832	0	chr17	10949619	1	36M	*	0	0	ACTGACTCAAATGTTAATCTCCTTTGGCAACACTCT	IIIIIIIIIIIIIIIIIIIIIIEIIIIIIIIIIIII	AS:i:-6	XS:i:-6	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:33C2	YT:Z:UU
-SRR445816.12683167	0	chr17	70252466	0	36M	*	0	0	GGTGTTAGGTTTTCTGTTCTTGTGATAGTTTGCTGA	GGDGDGGGGBGGEGGHHHHHHHHHHHHHHHHFHHHD	AS:i:-10	XS:i:-15	XN:i:0	XM:i:2	XO:i:0	XG:i:0	NM:i:2	MD:Z:0A5T29	YT:Z:UU
-SRR445816.27691912	16	chr17	80298999	42	36M	*	0	0	GGAGAGTACCTTGCTCAATTATTAAAGGCCGTGAAC	HHHHHHHHHHHGHHHHHHHHHHHGHHHHEHHHHHEH	AS:i:0	XN:i:0	XM:i:0	XO:i:0	XG:i:0	NM:i:0	MD:Z:36	YT:Z:UU
-SRR445816.35520233	0	chr17	58294656	0	5M2I29M	*	0	0	TACTTTATTATATATTTTTTTGAGACAGAGTCTCAC	IIIIIHIIIIHIIGIIIIIIIIIGI3FFEFIIIIII	AS:i:-17	XS:i:-17	XN:i:0	XM:i:1	XO:i:1	XG:i:2	NM:i:3	MD:Z:1T32	YT:Z:UU
-SRR445816.31759204	16	chr17	495214	1	36M	*0	0	CTAATGTTGACAGTGGGGTGTTAAACTCTCCCATTA	IIIIIIIIIHIFIIIIIIIIIHIIIIIIIIIIIIHI	AS:i:-6	XS:i:-6	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:25G10	YT:Z:UU
-SRR445816.24797087	16	chr17	56926353	1	36M	*	0	0	TTAGTCTTGGGAGGGTGTATATGTCCAGGAATTTAT	?GGEBGGEDEGGFDBF@GGEGEB?DBDGEGGGBDEB	AS:i:-5	XS:i:-5	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:20G15	YT:Z:UU
 iu@bio[tutorial150806]  
-```
 
-#####samファイルの中身を覗いてみてみよう。
-
-```
-head
 ```
 
 
@@ -288,16 +284,16 @@ The SAMファイルの情報一覧:
 
 ```
 #クレンジングする前
-wc uni.sam
+wc sample.sam
 25003
 
 #2カ所以上でmappingされるreadの数
-grep “XS” uni.sam > multi.sam 
-wc multi.sam
+grep “XS” sample.sam > sample.multi.sam 
+wc sample.multi.sam
 2515
 
 #multi-mappedを除く。
-cat grep -v “XS” uni.sam > uq.sam
+cat grep -v “XS” sample.sam > sample.uq.sam
 
 ```
 
@@ -307,14 +303,17 @@ samファイルのバイナリー形式であるbamファイルへ変換する�
 
 
 ```
-samtools view -b -S Exp.sam >Exp.bam
-samtools sort -m 1000000000 Exp.bam Exp.sort
+samtools view -b -S sample.uq.sam >sample.uq.bam
+samtools sort -m 1000000000 sample.uq.bam sample.uq.sort
 
-samtools view -b -S Ctrl.sam >Ctrl.bam
-samtools sort -m 1000000000 Ctrl.bam Ctrl.sort
+samtools view -b -S input.uq.sam >inuput.uq.bam
+samtools sort -m 1000000000 input.uq.bam input.uq.sort
+
+#ls -alをつかって、ファイルサイズを確認しておく。
+ls -al
 
 #中間ファイルを消しておく
-rm Exp.sam Exp.bam Ctrl.sam Ctrl.bam
+rm sample.sam input.bam sample.uq.sam input.uq.bam
 
 ```
 
