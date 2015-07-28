@@ -7,6 +7,19 @@
 3. 遅れても焦らずに。まずは講師のデモ・レクチャーを聴いた後に時間を与えますので、その時に周りに聴いたり、先生方に聴いて進むようにしてください。
 
 ----
+##必要なデータのダウンロード
+
+今回の実習に利用するデータをダウンロードしましょう。
+google driveに置いてあります。
+
+[全データ](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
+
+1. [hg19_chr17](https://drive.google.com/open?id=0B4oXGzAZTVKedWZUZGo3YkJqS0k)
+2. 
+
+
+
+----
 ### 1. ChIP-seq解析の流れ 
 ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行います。実習の詳しい解説は講義をご参照ください。
 
