@@ -7,21 +7,49 @@
 3. 遅れても焦らずに。まずは講師のデモ・レクチャーを聴いた後に時間を与えますので、その時に周りに聴いたり、先生方に聴いて進むようにしてください。
 
 ----
+
+###実習環境の準備
+```
+#実習フォルダーの作成
+mkdir ~/tutorial150806 
+#フォルダーへ移動
+cd  ~/tutorial150806 
+
+```
+
 ##必要なデータのダウンロード
 
 今回の実習に利用するデータをダウンロードしましょう。
 google driveに置いてあります。
+講義中にDLしておいてください。
 
 [全データ](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
 
 1. [hg19_chr17](https://drive.google.com/open?id=0B4oXGzAZTVKedWZUZGo3YkJqS0k)
-2. 
+
+
+
+###データ移動させ解凍しておく
+ダウンロードできたかどうかは、ブラウザの右上にあるDownloadsをクリックすると確認できます。ダウンロード完了後、以下のコマンドを実行して解凍してください。
+
+```
+#ヒトゲノム配列（hg19の染色体17番のデータ）
+mv ~/Downloads/hg19_ch17.zip ./
+unzip hg19_ch17.zip
+
+mv ~/Downloads/sample.fastq.gz ./
+gzip -d sample.fastq.gz
+
+mv ~/Downloads/nazo.fastq.gz ./
+gzip -d nazo.fastq.gz
+
+```
 
 
 
 ----
-### 1. ChIP-seq解析の流れ 
-ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行います。実習の詳しい解説は講義をご参照ください。
+## 1. ChIP-seq解析の流れ 
+ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行います。
 
 1. ChIP-seq解析の流れ 
 2. データの取得とクオリティチェック
@@ -31,14 +59,14 @@ ChIP-seqの基本原理を抑えた上で、次の手順で解析実習を行い
 
 ----
 
-### 2. データの取得方法 
-論文から、GSEナンバーをcheck。GEOへアクセスして検索する。
+## 2. データの取得方法 
+論文から、GSEナンバーをcheck。GEOから検索します。
 今回は、SoufiらのiPS細胞に関する2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）から**Oct4のChIP-seqデータに興味をもった**と仮定して、データを取得してみよう。
 [![Gyazo](http://i.gyazo.com/7c5cbbc731f0cecf4aabbede890d4214.png)](http://gyazo.com/7c5cbbc731f0cecf4aabbede890d4214)
 文献の中には、GSEナンバーが書いてあります。
 [![Gyazo](http://i.gyazo.com/363b31fd3448c9d967c745a227a69d12.png)](http://gyazo.com/363b31fd3448c9d967c745a227a69d12)
-これを元にデータをたどる方が確実に目標に近づくため大変オススメです。
-（文献をしっかり読んで、再解析のデータがどのようなデータとして得られるかを予想しておくことは重要。）
+このように、GSEナンバーを元に必要なデータをたどる方が確実に目標に近づくため大変オススメです
+（文献をしっかり読んで、再解析のデータがどのようなデータとして得られるかを予想しておくことは重要）。
 
 ###GEOでの検索
 では、NCBIの遺伝子発現オムニバスGEO, GEOのデータセット検索にアクセスしてみましょう。
