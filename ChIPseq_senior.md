@@ -12,7 +12,7 @@
 
 ---
 
-ファイル [nazo.fastq.gz](https://drive.google.com/open?id=0B4oXGzAZTVKeMkswRHUxbVc1akE)は、ヒトの細胞を由来とするChIP-seqデータである。実習および講義で教わる操作および独自のアイディアで、このChIP-seqデータの転写因子名を調べよ
+ファイル [kaeru.nazo.fastq.gz](https://drive.google.com/open?id=0B4oXGzAZTVKeMkswRHUxbVc1akE)は、ヒトの細胞を由来とするChIP-seqデータである。実習および講義で教わる操作および独自のアイディアで、このChIP-seqデータの転写因子名を調べよ
 
 ---
 
