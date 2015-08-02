@@ -358,11 +358,15 @@ ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモ
 - [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
 ```
-intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > $fastq_name.drm.rmsk.bed
+intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > sample.uq.drm.rmsk.bed
 
 ```
 
 再びbamファイルへ戻す。
+
+```
+wget "https://github.com/arq5x/bedtools/blob/master/genomes/human.hg19.genome"
+```
 
 ```
  "bedToBam -g hg19.genome -i sample.drm.rmsk.bed > sample.drm.rmsk.bam"
