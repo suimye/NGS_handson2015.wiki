@@ -358,7 +358,7 @@ ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモ
 - [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
 ```
-intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > sample.uq.drm.rmsk.bed
+intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > sample.uq.drm.rmsk.bam
 
 ```
 
@@ -380,8 +380,8 @@ wget "https://github.com/arq5x/bedtools/blob/master/genomes/human.hg19.genome"
 ###データをUCSC genome browserで見る
 
 ```
-genomeCoverageBed -ibam Exp.sort.bam -bg -trackline -trackopts 'name=“Exp” color=250,0,0' > exp.bedGraph
-genomeCoverageBed -ibam Ctrl.sort.bam -bg -trackline -trackopts 'name=“Ctrl” color=200,50,4' > ctrl.bedGraph
+genomeCoverageBed -ibam sample.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
+genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,0,0' > input.bedGraph
 ```
 
 1. 保存したexp.bedGraphをUCSCゲノムブラウザーにimportする
