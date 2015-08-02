@@ -240,7 +240,7 @@ bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq > sample.sam
 
 出力結果
 ```
-iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq > sample.sam
+iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq --un sample.un.out > sample.sam
 6164507 reads; of these:
   6164507 (100.00%) were unpaired; of these:
     0 (0.00%) aligned 0 times
