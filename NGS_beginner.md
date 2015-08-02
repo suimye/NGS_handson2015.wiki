@@ -303,10 +303,10 @@ samファイルのバイナリー形式であるbamファイルへ変換する�
 
 ```
 samtools view -b -S sample.uq.sam >sample.uq.bam
-samtools sort -m 1000000000 sample.uq.bam sample.uq.sort
+samtools sort sample.uq.bam sample.uq.sort
 
 samtools view -b -S input.uq.sam >inuput.uq.bam
-samtools sort -m 1000000000 input.uq.bam input.uq.sort
+samtools sort input.uq.bam input.uq.sort
 
 #ls -alをつかって、ファイルサイズを確認しておく。
 ls -al
