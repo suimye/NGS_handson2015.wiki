@@ -293,7 +293,7 @@ wc sample.multi.sam
 2515
 
 #multi-mappedを除く。
-cat grep -v "XS" sample.sam > sample.uq.sam
+grep -v "XS" sample.sam > sample.uq.sam
 
 ```
 
@@ -302,7 +302,7 @@ cat grep -v "XS" sample.sam > sample.uq.sam
 samファイルのバイナリー形式であるbamファイルへ変換する。
 
 ```
-samtools view -b -S sample.uq.sam >sample.uq.bam
+samtools view -bS sample.uq.sam >sample.uq.bam
 samtools sort sample.uq.bam sample.uq.sort
 
 samtools view -b -S input.uq.sam >inuput.uq.bam
@@ -320,7 +320,7 @@ rm sample.sam input.bam sample.uq.sam input.uq.bam
 
 ```
 
-java -jar MarkDuplicates.jar INPUT=$fastq_name.sort.bam OUTPUT=$fastq_name.drm.bam METRICS_FILE=$fastq_name.out.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
+java -jar MarkDuplicates.jar INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 
 ```
 ####bamファイルから、ゲノム上のrepeat領域を除く
