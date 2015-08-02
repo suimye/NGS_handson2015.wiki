@@ -389,10 +389,28 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 3. manageCustomTracksを選択
 4. add custom tracksでbedGraphファイルを選択
 5. 作成したbedGraphをsubmitする
-6. 染色体を17番に変更する
 
 ####Upload中の画面
 [![Gyazo](http://i.gyazo.com/4d6e20f7a810dc4addbd836792e571f1.png)](http://gyazo.com/4d6e20f7a810dc4addbd836792e571f1)
+
+6. uploadが完了すれば次のような画面になるので、go genome browserをクリック
+[![Gyazo](http://i.gyazo.com/398c65eb9e0a049d99e5273f548a0c93.png)](http://gyazo.com/398c65eb9e0a049d99e5273f548a0c93)
+
+**なおこの画面では、自分が入れたファイル（custom track）を管理することができる**
+- カスタムトラックの追加
+- カスタムトラックの削除
+
+
+7. zoom out x100
+
+[![Gyazo](http://i.gyazo.com/e610094a7ead2b870e9484b3eab7e282.png)](http://gyazo.com/e610094a7ead2b870e9484b3eab7e282)
+
+8. カスタムトラックのところで、右クリック。denseからfullに変更する
+ - ブラウザの下にあるCustom Tracksのところからも操作可能
+
+9. TP53を入力し、GOを押す。
+
+
 
 ```
 
