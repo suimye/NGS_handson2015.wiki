@@ -391,7 +391,12 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 5. 作成したbedGraphをsubmitする
 6. 染色体を17番に変更する
 
+####Upload中の画面
+[![Gyazo](http://i.gyazo.com/4d6e20f7a810dc4addbd836792e571f1.png)](http://gyazo.com/4d6e20f7a810dc4addbd836792e571f1)
 
+```
+
+```
 
 ----
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
