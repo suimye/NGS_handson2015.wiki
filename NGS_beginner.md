@@ -423,5 +423,13 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 ----
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 
+```
+macs14 -t sample.uq.drm.rmsk.bam  --name=Oct4 -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
+#ノイズフィルタリング前のデータでもやってみよう！
+macs14 -t sample.sort.bam  --name=Oct4 -c input.sort.bam -f BAM -g hs -- wig
+
+```
+
+
 ----
 ### 5. Peak 領域の意味付けと統合解析
