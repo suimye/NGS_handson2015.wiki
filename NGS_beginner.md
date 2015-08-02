@@ -324,7 +324,7 @@ picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.b
 
 ```
 
-####syuturyoku ketttka
+出力結果
 ```
 iu@bio[tutorial150806] picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 
@@ -352,19 +352,20 @@ Runtime.totalMemory()=512753664
 
 ```
 
-
 ####bamファイルから、ゲノム上のrepeat領域を除く
 ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
 
+- [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
 ```
-intersectBed -abam sample.uq.sort.drm.bam -b hg19_rmsk.bed -v > $fastq_name.drm.rmsk.bed
+intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > $fastq_name.drm.rmsk.bed
 
 ```
 
 再びbamファイルへ戻す。
+
 ```
- "bedToBam -g ~/tools/BEDTools-Version-2.16.2/genomes/mouse.mm9.genome -i $fastq_name.drm.rmsk.bed > $fastq_name.drm.rmsk.bam"
+ "bedToBam -g hg19.genome -i sample.drm.rmsk.bed > sample.drm.rmsk.bam"
 ```
 
 
