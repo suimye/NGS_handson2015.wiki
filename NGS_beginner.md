@@ -399,16 +399,20 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 **なおこの画面では、自分が入れたファイル（custom track）を管理することができる**
 - カスタムトラックの追加
 - カスタムトラックの削除
-
+- 名前をクリックすれば名前を変更可能
 
 7. zoom out x100
 
 [![Gyazo](http://i.gyazo.com/e610094a7ead2b870e9484b3eab7e282.png)](http://gyazo.com/e610094a7ead2b870e9484b3eab7e282)
 
-8. カスタムトラックのところで、右クリック。denseからfullに変更する
+8. カスタムトラックのところで、右クリック。**dense**から**full**に変更する
  - ブラウザの下にあるCustom Tracksのところからも操作可能
 
 9. TP53を入力し、GOを押す。
+
+[![Gyazo](http://i.gyazo.com/9b7b6ac7489171c472af3ed3631a19f8.png)](http://gyazo.com/9b7b6ac7489171c472af3ed3631a19f8)
+
+
 
 
 
