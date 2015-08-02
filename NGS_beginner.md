@@ -324,7 +324,31 @@ picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.b
 
 ```
 
+####syuturyoku ketttka
 ```
+iu@bio[tutorial150806] picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
+
+[Mon Aug 03 01:30:21 JST 2015] net.sf.picard.sam.MarkDuplicates INPUT=[sample.uq.sort.bam] OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics REMOVE_DUPLICATES=true ASSUME_SORTED=true VALIDATION_STRINGENCY=SILENT    PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
+[Mon Aug 03 01:30:21 JST 2015] Executing as iu@bio on Linux 3.13.0-57-generic amd64; OpenJDK 64-Bit Server VM 1.7.0_79-b14; Picard version: 1.105() JdkDeflater
+INFO	2015-08-03 01:30:22	MarkDuplicates	Start of doWork freeMemory: 30647024; totalMemory: 31457280; maxMemory: 620756992
+INFO	2015-08-03 01:30:22	MarkDuplicates	Reading input file and constructing read end information.
+INFO	2015-08-03 01:30:22	MarkDuplicates	Will retain up to 2463321 data points before spilling to disk.
+WARNING	2015-08-03 01:30:22	AbstractDuplicateFindingAlgorithm	Default READ_NAME_REGEX '[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).*' did not match read name 'SRR445816.33226380'.  You may need to specify a READ_NAME_REGEX in order to correctly identify optical duplicates.  Note that this message will not be emitted again even if other read names do not match the regex.
+INFO	2015-08-03 01:30:25	MarkDuplicates	Read     1,000,000 records.  Elapsed time: 00:00:02s.  Time for last 1,000,000:    2s.  Last read position: chr17:53,093,914
+INFO	2015-08-03 01:30:25	MarkDuplicates	Tracking 0 as yet unmatched pairs. 0 records in RAM.
+INFO	2015-08-03 01:30:26	MarkDuplicates	Read 1550235 records. 0 pairs never matched.
+INFO	2015-08-03 01:30:27	MarkDuplicates	After buildSortedReadEndLists freeMemory: 242052288; totalMemory: 365953024; maxMemory: 620756992
+INFO	2015-08-03 01:30:27	MarkDuplicates	Will retain up to 19398656 duplicate indices before spilling to disk.
+INFO	2015-08-03 01:30:27	MarkDuplicates	Traversing read pair information and detecting duplicates.
+INFO	2015-08-03 01:30:27	MarkDuplicates	Traversing fragment information and detecting duplicates.
+INFO	2015-08-03 01:30:27	MarkDuplicates	Sorting list of duplicate records.
+INFO	2015-08-03 01:30:27	MarkDuplicates	After generateDuplicateIndexes freeMemory: 347730928; totalMemory: 506462208; maxMemory: 620756992
+INFO	2015-08-03 01:30:27	MarkDuplicates	Marking 159965 records as duplicates.
+INFO	2015-08-03 01:30:27	MarkDuplicates	Found 0 optical duplicate clusters.
+INFO	2015-08-03 01:30:39	MarkDuplicates	Before output close freeMemory: 517976680; totalMemory: 523239424; maxMemory: 620756992
+INFO	2015-08-03 01:30:46	MarkDuplicates	After output close freeMemory: 507489848; totalMemory: 512753664; maxMemory: 620756992
+[Mon Aug 03 01:30:46 JST 2015] net.sf.picard.sam.MarkDuplicates done. Elapsed time: 0.41 minutes.
+Runtime.totalMemory()=512753664
 
 ```
 
@@ -332,8 +356,9 @@ picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.b
 ####bamファイルから、ゲノム上のrepeat領域を除く
 ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
 
+
 ```
-intersectBed -abam $fastq_name.drm.bam -b ~/database/hg19_rmsk.bed -v > $fastq_name.drm.rmsk.bed
+intersectBed -abam sample.uq.sort.drm.bam -b hg19_rmsk.bed -v > $fastq_name.drm.rmsk.bed
 
 ```
 
