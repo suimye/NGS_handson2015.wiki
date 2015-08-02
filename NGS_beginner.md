@@ -384,15 +384,12 @@ genomeCoverageBed -ibam sample.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="
 genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,0,0' > input.bedGraph
 ```
 
-1. 保存したexp.bedGraphをUCSCゲノムブラウザーにimportする
-2. FileZillaでデスクトップへダウンロードする。
-3. http://genome.ucsc.edu/
-4. mm10のゲノムトラック
-5. http://genome.ucsc.edu/cgi-bin/hgTracks?db=mm10
-6. manageCustomTracksを選択
-7. add custom tracksでbedGraphファイルを選択
-8. submitする
-9. 染色体を19番に変更する
+1. [UCSC genome browserへアクセス](https://genome.ucsc.edu/cgi-bin/hgGateway?hgsid=437767555_PYu2OZmUAhG5jdCG3P1ffOmUgmuA)
+2. hg19のゲノムトラックであることを確認
+3. manageCustomTracksを選択
+4. add custom tracksでbedGraphファイルを選択
+5. 作成したbedGraphをsubmitする
+6. 染色体を17番に変更する
 
 
 
