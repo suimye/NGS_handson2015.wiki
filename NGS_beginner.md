@@ -288,19 +288,18 @@ wc sample.sam
 25003
 
 #2カ所以上でmappingされるreadの数
-grep “XS” sample.sam > sample.multi.sam 
+grep "XS" sample.sam > sample.multi.sam 
 wc sample.multi.sam
 2515
 
 #multi-mappedを除く。
-cat grep -v “XS” sample.sam > sample.uq.sam
+cat grep -v "XS" sample.sam > sample.uq.sam
 
 ```
 
 
 ####samからbamファイルへの変換
 samファイルのバイナリー形式であるbamファイルへ変換する。
-
 
 ```
 samtools view -b -S sample.uq.sam >sample.uq.bam
