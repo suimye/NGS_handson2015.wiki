@@ -43,14 +43,14 @@ gzip -d nazo.fastq.gz
 
 
 ----
-## 1. ChIP-seq解析の流れ 
+## 1. 実習の流れ
 
 1. ChIP-seqの基本原理と解析の流れ(pptで説明) 
-2. データの取得方法
+2. [データの取得](https://github.com/suimye/NGS_handson2015/wiki/data_retrive)
 3. データのクオリティチェック
 4. ゲノムへのアライメント
-5. Peak Callに基づくタンパク質-DNA結合領域の検出
-6. Peak 領域の意味付けと統合解析
+5. [Peak Callに基づくタンパク質-DNA結合領域の検出]()
+6. Peak 領域の意味付けと統合解析 (pptで説明)
 
 ----
 
