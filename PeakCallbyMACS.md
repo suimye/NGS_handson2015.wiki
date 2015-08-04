@@ -165,6 +165,29 @@ cat top50.plus.bed|cut -f1,2,3,4|sed 's/\t/-/g'|sed 's/chr17-/blastdbcmd -db hg1
 ```
 
 ```
+iu@bio[tutorial150806] cat peak_1044               [ 1:24午前]
+>gnl|BL_ORD_ID|0:33981997-33982008 chr17
+TAAGATTTGCCG
+
+u@bio[tutorial150806] cat peak_* >top50.mfa       [ 1:28午前]
+iu@bio[tutorial150806] head top50.mfa              [ 1:29午前]
+>gnl|BL_ORD_ID|0:33981997-33982008 chr17
+TAAGATTTGCCG
+>gnl|BL_ORD_ID|0:41231735-41231746 chr17
+GTGAGAACCAAT
+>gnl|BL_ORD_ID|0:51183370-51183381 chr17
+TCCCCTATTCTC
+>gnl|BL_ORD_ID|0:57248285-57248296 chr17
+AACACACAGCTC
+>gnl|BL_ORD_ID|0:57249598-57249609 chr17
+GTTCCGCCCCAG
+iu@bio[tutorial150806] rm peak_*                   [ 1:29午前]
+rm: remove regular file ‘peak_1044’? ^C
+iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
+http://meme.ebi.edu.au/meme/doc/meme-chip.html
+
+
+
 
 ```
 
