@@ -12,6 +12,26 @@ macs14 -t sample.uq.drm.rmsk.bam  --name=Oct4 -c input.uq.drm.rmsk.bam -f BAM -g
 macs14 -t sample.bam  --name=Oct4_before -c input.bam -f BAM -g hs -- wig
 
 ```
+
+**MACSの解析結果**
+[MACSの出力の説明について](https://cell-innovation.nig.ac.jp/wiki/tiki-index.php?page=MACS)
+
+1. peaks.xls
+	1. chr	染色体番号		
+	2. start	ピークの開始	
+	3. end	ピークの終了位置		
+	4. length	ピーク領域の長さ
+	5. summit	ピークの頂点の開始位置からの相対位置
+	6. tags	ピーク領域のタグ数
+7. -10*LOG10(pvalue)
+8. fold_enrichment	基準からの倍差
+9. FDR(％)	％表示したFDR値
+
+2. negative_peaks.xls
+3. peaks.bed
+
+
+
 ```
 iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
 INFO  @ Tue, 04 Aug 2015 00:49:18: 
@@ -67,6 +87,11 @@ INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write summits bed file... Oct4_summits.bed
 INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write output xls file for negative peaks... Oct4_negative_peaks.xls 
 INFO  @ Tue, 04 Aug 2015 00:50:08: #5 Done! Check the output files! 
 
+```
+
+
+
+```
 ```
 
 ----
