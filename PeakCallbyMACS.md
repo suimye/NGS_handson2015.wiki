@@ -76,18 +76,27 @@ INFO  @ Tue, 04 Aug 2015 00:50:08: #5 Done! Check the output files!
 [MACSの出力の説明について](https://cell-innovation.nig.ac.jp/wiki/tiki-index.php?page=MACS)
 
 1. peaks.xls
-	1. chr	染色体番号		
-	2. start	ピークの開始	
-	3. end	ピークの終了位置		
-	4. length	ピーク領域の長さ
-	5. summit	ピークの頂点の開始位置からの相対位置
-	6. tags	ピーク領域のタグ数
-        7. -10*LOG10(pvalue)
-        8. fold_enrichment	基準からの倍差
-        9. FDR(％)	％表示したFDR値
+	- chr	染色体番号		
+	- start	ピークの開始	
+	- end	ピークの終了位置		
+	- length	ピーク領域の長さ
+	- summit	ピークの頂点の開始位置からの相対位置
+	- tags	ピーク領域のタグ数
+	- -10*LOG10(pvalue)
+	- fold_enrichment	基準からの倍差
+	- FDR(％)	％表示したFDR値
 
 2. negative_peaks.xls
+	- ctrl側のピークの情報 
 3. peaks.bed
+
+**Peak.bedの概要**
+1. 染色体番号
+2. 開始座標
+3. 終了座標	
+4. Peak ID
+5. スコア
+Peak.bedファイルはIGVでのpeak位置確認や、その他の解析のために整形・利用できる。
 
 **Rを使ってtag-shift peakのモデルの具合をcheckする**
 
@@ -99,17 +108,71 @@ R --vanilla < Oct4_before_model.r
 [![Gyazo](http://i.gyazo.com/ab8c847487de702db9e89ef8bf04e8e2.png)](http://gyazo.com/ab8c847487de702db9e89ef8bf04e8e2)
 
 
-###詳細な解析のための下準備をする
+###良いPeakを拾って、詳細な解析のための下準備をする
+**今回はscoreの高い順番に50 peakを取得**
 
-**Peak.bedの概要**
-1. 染色体番号
-2. 開始座標
-3. 終了座標	
-4. Peak ID
-5. スコア
+
+```
+cat Oct4_peaks.bed |sort -k5 -n -r  >Oct4_peaks.sort.bed 
+```
+
+headで確認して見ると
+```
+head Oct4_peaks.sort.bed 
+chr17	25301798	25304698	MACS_peak_662	3100.00
+chr17	25287092	25288357	MACS_peak_648	2425.18
+chr17	25268055	25269504	MACS_peak_632	2202.03
+chr17	25285964	25286720	MACS_peak_647	1622.51
+chr17	81181350	81182196	MACS_peak_2505	1606.45
+chr17	51183091	51183752	MACS_peak_1618	1515.69
+chr17	25288564	25289503	MACS_peak_649	1464.25
+chr17	22021833	22022232	MACS_peak_594	1229.63
+chr17	22023645	22023897	MACS_peak_599	1055.50
+chr17	22022568	22022976	MACS_peak_596	986.64
+```
+top50を取得
+
+```
+head -n50 Oct4_peaks.sort.bed >top50.bed
 
 ```
 
+#タンパク質結合領域のDNA配列情報の取得
+
+
+##1. IGVを使う
+
+
+
+##champion peakのTFBS searchをやってみよう
+- どうやら、MACS_peak_662がNo.1らしい。
+- IGVでMACS_peak_662をsearch.
+- peakの領域の塩基配列を取得する
+- [physbinder](http://bioit.dmbr.ugent.be/physbinder/index.php)にて、TFBS search
+
+
+
+###マルチファスタをつくり、motif discovery analysisをしてみよう
+
+```
+#summitは、領域が小さいので、前後5~10bpほど追加する。
+cat top50.bed |perl -e 'while(<>){my($chr,$st,$en,$id,$score)=split/\t/; $st=$st -5; $en=$en +5; print "$chr\t$st\t$en\t$id\t$score";}' >top50.plus.bed
+
+#top50のdataからdata rangeを使って、blastdbcmdのコマンドを作成する。
+
+cat top50.plus.bed|cut -f1,2,3,4|sed 's/\t/-/g'|sed 's/chr17-/blastdbcmd -db hg19_chr17.fa -entry all -range /' |sed 's/-MACS_/ >/　>top50fasta.sh
+```
+
+```
+
+```
+
+
+```
+
+makeblastdb -in ./hg19_chr17/hg19_chr17.fa -dbtype nucl -hash_index
+
+blastdbcmd -db ./hg19_chr17/hg19_chr17.fa -entry all -range 5000000-5000100
 ```
 
 ----
