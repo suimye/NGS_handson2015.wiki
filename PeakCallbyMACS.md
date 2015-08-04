@@ -17,17 +17,17 @@ macs14 -t sample.bam  --name=Oct4_before -c input.bam -f BAM -g hs -- wig
 [MACSの出力の説明について](https://cell-innovation.nig.ac.jp/wiki/tiki-index.php?page=MACS)
 
 1. peaks.xls
-	1. chr	染色体番号		
-	2. start	ピークの開始	
-	3. end	ピークの終了位置		
-	4. length	ピーク領域の長さ
-	5. summit	ピークの頂点の開始位置からの相対位置
-	6. tags	ピーク領域のタグ数
-7. -10*LOG10(pvalue)
-8. fold_enrichment	基準からの倍差
-9. FDR(％)	％表示したFDR値
+	- chr	染色体番号		
+	- start	ピークの開始	
+	- end	ピークの終了位置		
+	- length	ピーク領域の長さ
+	- summit	ピークの頂点の開始位置からの相対位置
+	- tags	ピーク領域のタグ数
+        - -10*LOG10(pvalue)
+        - fold_enrichment	基準からの倍差
+- FDR(％)	％表示したFDR値
 
-2. negative_peaks.xls
+5. negative_peaks.xls
 3. peaks.bed
 
 
