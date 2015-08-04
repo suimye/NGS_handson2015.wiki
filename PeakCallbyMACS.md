@@ -99,7 +99,7 @@ R --vanilla < Oct4_before_model.r
 [![Gyazo](http://i.gyazo.com/ab8c847487de702db9e89ef8bf04e8e2.png)](http://gyazo.com/ab8c847487de702db9e89ef8bf04e8e2)
 
 
-###良いPeakを拾って、詳細な解析のための下準備をする
+###詳細な解析のための下準備をする
 
 **Peak.bedの概要**
 1. 染色体番号
