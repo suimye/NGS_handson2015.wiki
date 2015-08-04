@@ -69,7 +69,11 @@ fastq-dump -A SRR445816.sra
  - fastqでデータが保持されているので、sraからの変換が要らない。
  - GEOのsraデータが破損している場合などにこちらでとれた経験あり。
 
+[![Gyazo](http://i.gyazo.com/e130aac29f4729340ed08fc911e2c282.png)](http://gyazo.com/e130aac29f4729340ed08fc911e2c282)
+- GSEナンバーを入れるときは、keywordのところへ
 
+[![Gyazo](http://i.gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4.png)](http://gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4)
+- fastqが保持されているので解析しやすい。
 
 [ENA](http://www.ebi.ac.uk/ena)
  - DRAと同様にfastqファイルを保持してくれている。
