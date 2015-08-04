@@ -155,8 +155,8 @@ head -n50 Oct4_peaks.sort.bed >top50.bed
 ###マルチファスタをつくり、motif discovery analysisをしてみよう
 
 ```
-#summitは、領域が小さいので、前後5~10bpほど追加する。
-cat top50.bed |perl -e 'while(<>){my($chr,$st,$en,$id,$score)=split/\t/; $st=$st -5; $en=$en +5; print "$chr\t$st\t$en\t$id\t$score";}' >top50.plus.bed
+#summitは、領域が小さいので、前後20bpほど追加する。
+cat top50.bed |perl -e 'while(<>){my($chr,$st,$en,$id,$score)=split/\t/; $st=$st -10; $en=$en +10; print "$chr\t$st\t$en\t$id\t$score";}' >top50.plus.bed
 
 #top50のdataからdata rangeを使って、blastdbcmdのコマンドを作成する。
 
@@ -184,9 +184,34 @@ GTTCCGCCCCAG
 iu@bio[tutorial150806] rm peak_*                   [ 1:29午前]
 rm: remove regular file ‘peak_1044’? ^C
 iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
-http://meme.ebi.edu.au/meme/doc/meme-chip.html
+
+```
+
+##Motif Discovery Analysis
+[MEME-ChIP](http://meme.ebi.edu.au/meme/doc/meme-chip.html)へアクセスする
+
+[![Gyazo](http://i.gyazo.com/7188aeee17e5b3ee5872fa2f3a213828.png)](http://gyazo.com/7188aeee17e5b3ee5872fa2f3a213828)
+
+- 左のタブのMotif Discoveryをクリック
+- MEME-ChIPを選択 
+
+[![Gyazo](http://i.gyazo.com/ea3b64dd933ecbcbb8c59e99eb90e0ea.png)](http://gyazo.com/ea3b64dd933ecbcbb8c59e99eb90e0ea)
+
+**重要なパラメータについて**
+- How many motifs should MEME find?
+   - 与えた配列に対して、全体でいくつのmotifを見つけさせるか
+- What width motifs should MEME find?
+   - motifの大きさ
+- How many sites per motif is acceptable?
+   - 発見したmotifが利用している配列の数
+
+####結果の画面
+[![Gyazo](http://i.gyazo.com/b399a70e72a733ff902b4c57887c4fad.png)](http://gyazo.com/b399a70e72a733ff902b4c57887c4fad)
+
+- download、もしくはhtmlで結果をみてみる。
 
 
+[![Gyazo](http://i.gyazo.com/27e639e32852a20a3d41196cd501839c.png)](http://gyazo.com/27e639e32852a20a3d41196cd501839c)
 
 
 ```
