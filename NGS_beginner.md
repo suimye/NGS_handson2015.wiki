@@ -149,43 +149,12 @@ TAAGCCCCTTCTCTTAGGATTTATAACCTCATCACT
 まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
 
 ```
-mkdir sample_qcout/
-fastqc -o sample_qcout/ sample.fastq
+mkdir sample_qc1/
+fastqc -o sample_qc1/ sample.fastq
 
-mkdir input_qcount/
-fastqc -o input_qcout/ input.fastq
+mkdir input_qc1/
+fastqc -o input_qc1/ input.fastq
 
-```
-
-
-出力例
-
-```
-iu@bio[tutorial150806] fastqc -o sample_qcout/ sample.fastq
-Started analysis of sample.fastq
-Approx 5% complete for sample.fastq
-Approx 10% complete for sample.fastq
-Approx 15% complete for sample.fastq
-Approx 20% complete for sample.fastq
-Approx 25% complete for sample.fastq
-Approx 30% complete for sample.fastq
-Approx 35% complete for sample.fastq
-Approx 40% complete for sample.fastq
-Approx 45% complete for sample.fastq
-Approx 50% complete for sample.fastq
-Approx 55% complete for sample.fastq
-Approx 60% complete for sample.fastq
-Approx 65% complete for sample.fastq
-Approx 70% complete for sample.fastq
-Approx 75% complete for sample.fastq
-Approx 80% complete for sample.fastq
-Approx 85% complete for sample.fastq
-Approx 90% complete for sample.fastq
-Approx 95% complete for sample.fastq
-Approx 100% complete for sample.fastq
-Analysis complete for sample.fastq
-iu@bio[tutorial150806]
-......
 ```
 
 結果のhtmlファイルをみてみる。
@@ -199,6 +168,7 @@ QV>=20以上が80%あるreadを残す
 
 ```
 fastq_quality_filter -q 20 -p 80 -Q33 -i sample.fastq -o sample.q1.fastq
+fastq_quality_filter -q 20 -p 80 -Q33 -i input.fastq -o input.q1.fastq
 ```
 
 先ほどと同様に品質評価を行い、filtering前とfiltering後を比較してみる。
@@ -217,7 +187,7 @@ fastqc -o input_q1_qcout/ input.q1.fastq
 
 ```
 bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq > sample.sam
-
+bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 input.q1.fastq > input.sam
 ```
 重要なオプションの解説
 
@@ -294,7 +264,7 @@ wc sample.multi.sam
 
 #multi-mappedを除く。
 grep -v "XS" sample.sam > sample.uq.sam
-
+grep -v "XS" input.sam > input.uq.sam
 ```
 
 
@@ -305,14 +275,14 @@ samファイルのバイナリー形式であるbamファイルへ変換する�
 samtools view -bS sample.uq.sam >sample.uq.bam
 samtools sort sample.uq.bam sample.uq.sort
 
-samtools view -b -S input.uq.sam >inuput.uq.bam
+samtools view -b -S input.uq.sam >input.uq.bam
 samtools sort input.uq.bam input.uq.sort
 
 #ls -alをつかって、ファイルサイズを確認しておく。
 ls -al
 
 #中間ファイルを消しておく
-rm sample.sam input.bam sample.uq.sam input.uq.bam
+rm sample.uq.sam input.uq.bam
 
 ```
 
@@ -321,7 +291,7 @@ rm sample.sam input.bam sample.uq.sam input.uq.bam
 ```
 
 picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
-
+picard-tools MarkDuplicates INPUT=input.uq.sort.bam OUTPUT=input.uq.sort.drm.bam METRICS_FILE=input.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 ```
 
 出力結果
@@ -359,19 +329,7 @@ ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモ
 
 ```
 intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > sample.uq.drm.rmsk.bam
-
-```
-
-再びbamファイルへ戻す。
-
-```
-wget "https://github.com/arq5x/bedtools/blob/master/genomes/human.hg19.genome"
-```
-
-```
- "bedToBam -g hg19.genome -i sample.drm.rmsk.bed > sample.drm.rmsk.bam"
-```
-
+intersectBed -abam input.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > input.uq.drm.rmsk.bam```
 
 ----
 
@@ -381,7 +339,7 @@ wget "https://github.com/arq5x/bedtools/blob/master/genomes/human.hg19.genome"
 
 ```
 genomeCoverageBed -ibam sample.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
-genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,0,0' > input.bedGraph
+genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,250,0' > input.bedGraph
 ```
 
 1. [UCSC genome browserへアクセス](https://genome.ucsc.edu/cgi-bin/hgGateway?hgsid=437767555_PYu2OZmUAhG5jdCG3P1ffOmUgmuA)
@@ -424,10 +382,9 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 
 ```
-macs14 -t sample.uq.drm.rmsk.bam  --name=Oct4 -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
-#ノイズフィルタリング前のデータでもやってみよう！
-macs14 -t sample.sort.bam  --name=Oct4 -c input.sort.bam -f BAM -g hs -- wig
 
+macs14 -t sample.uq.drm.rmsk.bam  --name=Ctcf -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
+macs14 -t sample.sort.bam  --name=Ctcf_before -c input.sort.bam -f BAM -g hs -- wig
 ```
 ```
 iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
@@ -485,6 +442,3 @@ INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write output xls file for negative peaks..
 INFO  @ Tue, 04 Aug 2015 00:50:08: #5 Done! Check the output files! 
 
 ```
-
-----
-### 5. Peak 領域の意味付けと統合解析
