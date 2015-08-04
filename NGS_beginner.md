@@ -20,17 +20,15 @@ google driveに置いてあります。
 
 [全データ](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
 
-1. [hg19_chr17](https://drive.google.com/open?id=0B4oXGzAZTVKedWZUZGo3YkJqS0k)
-
-
 
 ###データ移動させ解凍しておく
 ダウンロードできたかどうかは、ブラウザの右上にあるDownloadsをクリックすると確認できます。ダウンロード完了後、以下のコマンドを実行して解凍してください。
 
 ```
-#ヒトゲノム配列（hg19の染色体17番のデータ）
+#ヒトゲノム配列の解凍（hg19の染色体17番のデータ）
 mv ~/Downloads/hg19_chr17.zip ./
 unzip hg19_chr17.zip
+mv hg19_chr17/* ./
 
 mv ~/Downloads/sample.fastq.gz ./
 gzip -d sample.fastq.gz
@@ -39,23 +37,6 @@ mv ~/Downloads/nazo.fastq.gz ./
 gzip -d nazo.fastq.gz
 
 ```
-
-
-
-----
-## 1. 実習の流れ
-
-1. ChIP-seqの基本原理と解析の流れ(pptで説明) 
-2. [データの取得](https://github.com/suimye/NGS_handson2015/wiki/data_retrive)
-3. データのクオリティチェック
-4. ゲノムへのアライメント
-5. [Peak Callに基づくタンパク質-DNA結合領域の検出]()
-6. Peak 領域の意味付けと統合解析 (pptで説明)
-
-----
-
-
-
 ---
 ##今回のデータの取得とクオリティcheck
 
@@ -65,7 +46,10 @@ fastqファイルを取得したら、shell環境で念のために中身のデ�
 head commandの復習: 中身をheadコマンドで確認してみると
 
 ```
-iu@bio[tutorial150806] head sample.fastq           [11:36午後]
+head sample.fastq           
+```
+
+```
 @SRR445816.18948743 HWUSI-EAS366_145:3:39:5673:1812/1
 ACTCCTGCCTCAGGTGATCCATCCGCCTCAGCCTCT
 +
@@ -217,9 +201,6 @@ samtools sort input.uq.bam input.uq.sort
 #ls -alをつかって、ファイルサイズを確認しておく。
 ls -al
 
-#中間ファイルを消しておく
-rm sample.uq.sam input.uq.bam
-
 ```
 
 #####Picard-toolsを使ったPCR duplicatesの除去
@@ -320,7 +301,7 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 ```
 
 macs14 -t sample.uq.drm.rmsk.bam  --name=Ctcf -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
-macs14 -t sample.sort.bam  --name=Ctcf_before -c input.sort.bam -f BAM -g hs -- wig
+macs14 -t sample.sam  --name=Ctcf_before -c input.sam -f SAM -g hs -- wig
 ```
 ```
 iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
