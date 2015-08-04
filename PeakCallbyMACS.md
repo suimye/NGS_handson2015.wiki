@@ -8,18 +8,18 @@
 ###4.1 早速 MACSをかけてみる
 ```
 #ノイズフィルタリング後のデータ
-macs14 -t sample.uq.drm.rmsk.bam  --name=Oct4 -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
+macs14 -t sample.uq.drm.rmsk.bam  --name=sample -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
 #ノイズフィルタリング前のデータでも行い、比較してみよう！
-macs14 -t sample.bam  --name=Oct4_before -c input.bam -f BAM -g hs -- wig
+macs14 -t sample.bam  --name=sample_before -c input.bam -f BAM -g hs -- wig
 
 ```
 出力
 
 ```
-iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
+iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=sample -c input.uq.bam -f BAM -g hs -- wig 
 INFO  @ Tue, 04 Aug 2015 00:49:18: 
 # ARGUMENTS LIST:
-# name = Oct4
+# name = sample
 # format = BAM
 # ChIP-seq file = sample.uq.bam
 # control file = input.uq.bam
@@ -76,7 +76,7 @@ bedファイルはIGVでのpeak位置確認や、その他の解析のために�
 ###4.2 Rを使ってMACSで行ったtag-shift peakのモデルの具合をcheckする
 
 ```
-R --vanilla < Oct4_before_model.r
+R --vanilla < sample_before_model.r
 ```
 
 
@@ -88,12 +88,12 @@ R --vanilla < Oct4_before_model.r
 
 
 ```
-cat Oct4_peaks.bed |sort -k5 -n -r  >Oct4_peaks.sort.bed 
+cat sample_peaks.bed |sort -k5 -n -r  >sample_peaks.sort.bed 
 ```
 
 headで確認して見ると
 ```
-head Oct4_peaks.sort.bed 
+head sample_peaks.sort.bed 
 chr17	25301798	25304698	MACS_peak_662	3100.00
 chr17	25287092	25288357	MACS_peak_648	2425.18
 chr17	25268055	25269504	MACS_peak_632	2202.03
@@ -108,7 +108,7 @@ chr17	22022568	22022976	MACS_peak_596	986.64
 top50を取得
 
 ```
-head -n50 Oct4_peaks.sort.bed >top50.bed
+head -n50 sample_peaks.sort.bed >top50.bed
 
 ```
 ---
