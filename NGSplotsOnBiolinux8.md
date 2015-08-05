@@ -1,4 +1,4 @@
-##Ngsplotのbiolinux8でのinstall
+##Ngsplotのbiolinux8でのinstallと解析
 
 [link](http://drive.google.com/drive/search?q=ngsplot)
 
@@ -84,7 +84,9 @@ hg19 GRCh37   homo_sapiens 74.0     3.0      cgi,exon,genebody,tss,tes
 ###ngsplotにはデフォルトでhg19が入っているこれを用いて今回のデータを解析してみる  
 
 ```
-iu@bio[ctcf] ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
+ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
+ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -L 3000 -FL 200
+
 ```
  - -G: ゲノム(専用のデータがGDriveに落ちてる)
  - -R: 解析region、いろいろ選べる。
