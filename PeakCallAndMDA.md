@@ -1,5 +1,5 @@
 ----
-# 4. Peak Callに基づくタンパク質-DNA結合領域の検出
+# 5. Peak Callに基づくタンパク質-DNA結合領域の検出
 
 今回の実習では、Biolinux8で利用できるMACS14を利用します。
 ノイズフィルタリングを行った前と後のデータでpeak callの結果を比較しましょう!!!
@@ -115,7 +115,7 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 
 
-#5. タンパク質-DNA結合領域(Peak)の配列解析
+#6. タンパク質-DNA結合領域(Peak)の配列解析
 
 ####1. IGVを使って、個々にしらべる。
 ####2. top100を使って、motif discoveryをする。
