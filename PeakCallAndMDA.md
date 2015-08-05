@@ -213,7 +213,7 @@ iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
 
 ```
 
-#Motif Discovery Analysis
+###MEME-ChIP
 [MEME-ChIP](http://meme.ebi.edu.au/meme/doc/meme-chip.html)へアクセスする
 
 [![Gyazo](http://i.gyazo.com/7188aeee17e5b3ee5872fa2f3a213828.png)](http://gyazo.com/7188aeee17e5b3ee5872fa2f3a213828)
