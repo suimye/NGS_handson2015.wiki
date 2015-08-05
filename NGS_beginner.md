@@ -297,3 +297,32 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 
 [![Gyazo](http://i.gyazo.com/9b7b6ac7489171c472af3ed3631a19f8.png)](http://gyazo.com/9b7b6ac7489171c472af3ed3631a19f8)
 
+
+----
+### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
+
+
+```
+macs14 -t sample.uq.drm.rmsk.bam  --name=Ctcf -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
+macs14 -t sample.sam  --name=Ctcf_before -c input.sam -f SAM -g hs -- wig
+```
+
+```
+iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
+INFO  @ Tue, 04 Aug 2015 00:49:18: 
+\#ARGUMENTS LIST:
+\# name = Oct4
+\# format = BAM
+\# ChIP-seq file = sample.uq.bam
+\# control file = input.uq.bam
+\# effective genome size = 2.70e+09
+\# band width = 300
+\# model fold = 10,30
+\# pvalue cutoff = 1.00e-05
+\\# Large dataset will be scaled towards smaller dataset.
+\# Range for calculating regional lambda is: 1000 bps and 10000 bps
+ INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write output xls file for negative peaks... Oct4_negative_peaks.xls 
+INFO  @ Tue, 04 Aug 2015 00:50:08: #5 Done! Check the output files! 
+/////中略/////
+
+```
