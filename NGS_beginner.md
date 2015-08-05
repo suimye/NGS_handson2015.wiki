@@ -15,7 +15,7 @@ cd  ~/tutorial150806
 ##必要なデータのダウンロード
 
 今回の実習に利用するデータをダウンロードしましょう。
-google driveに置いてあります。
+google drive,dropboxに置いてあります。
 講義中にDLしておいてください。
 
 [DLサイト1](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
