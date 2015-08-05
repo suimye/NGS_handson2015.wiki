@@ -157,7 +157,10 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
 [DeconSeq](http://sourceforge.net/projects/deconseq/files/)
 
 ####地味にやる
+
+```
 wget "https://raw.githubusercontent.com/jimhester/fasta_utilities/master/scripts/fastq2fasta.pl"
+```
 
 1. GGGenomeを使う（http://gggenome.dbcls.jp/ja/）
 2. [相同性検索をかける](http://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome)
