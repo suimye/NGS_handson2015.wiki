@@ -34,7 +34,8 @@ source ~/.bashrc
 
 ####Rのパッケージインストール
 
-#updateもすべてYes、１０分以上かかる
+####updateもすべてYes、１０分以上かかる
+
 ```
 source("http://bioconductor.org/biocLite.R")
 install.packages("doMC") #ミラーはchina2を選択
