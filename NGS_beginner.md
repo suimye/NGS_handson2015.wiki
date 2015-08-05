@@ -172,7 +172,7 @@ The SAMファイルの情報一覧:
  - Read Quality
  - Program specific Flags (i.e. HI:i:0, MD:Z:66G6, etc.)
 
-###2. データの変換操作
+###2. データの変換操作とクレンジング
 
 ####XSの情報を使って、データをクレンジング
 ゲノムに複数アライメントされうるreadは、どこのゲノム領域を読んだ配列か不確かなので、不確かな情報は除外しておく。
@@ -208,18 +208,16 @@ ls -al
 
 ```
 
-#####Picard-toolsを使ったPCR duplicatesの除去
+##### optional: Picard-toolsを使ったPCR duplicatesの除去
+
+上記までのクレンジングしてもなお、peak callをした時にセントロメアや、テロメア、GCリッチな配列、ホモポリマーなどの領域に大きなpeakが検出されてしまう場合、PCR duplicateの除去をオススメする。
 
 ```
 picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 picard-tools MarkDuplicates INPUT=input.uq.sort.bam OUTPUT=input.uq.sort.drm.bam METRICS_FILE=input.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 ```
-
 出力結果
 
-```
-iu@bio[tutorial150806] picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
-```
 
 ```
 
@@ -253,8 +251,8 @@ ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモ
 - [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
 ```
-intersectBed -abam sample.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > sample.uq.drm.rmsk.bam
-intersectBed -abam input.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > input.uq.drm.rmsk.bam```
+intersectBed -abam sample.uq.sort.bam -b hg19.rmsk.2.bed -v > sample.uq.rmsk.bam
+intersectBed -abam input.uq.sort.bam -b hg19.rmsk.2.bed -v > input.uq.rmsk.bam```
 
 ----
 
@@ -263,8 +261,8 @@ intersectBed -abam input.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > input.uq.drm.rm
 ###データをUCSC genome browserで見る
 
 ```
-genomeCoverageBed -ibam sample.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
-genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,250,0' > input.bedGraph
+genomeCoverageBed -ibam sample.uq.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
+genomeCoverageBed -ibam input.uq.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,250,0' > input.bedGraph
 ```
 
 1. [UCSC genome browserへアクセス](https://genome.ucsc.edu/cgi-bin/hgGateway?hgsid=437767555_PYu2OZmUAhG5jdCG3P1ffOmUgmuA)
