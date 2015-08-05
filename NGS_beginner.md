@@ -1,13 +1,15 @@
-###ChIP-seq解析基礎
+#ChIP-seq解析基礎
 
 
 ----
 
 ###実習環境の準備
+あらかじめ解析データを入れるフォルダを作成しましょう。
+
 ```
-#実習フォルダーの作成
+#実習フォルダの作成
 mkdir ~/tutorial150806 
-#フォルダーへ移動
+#フォルダへ移動
 cd  ~/tutorial150806 
 
 ```
@@ -18,8 +20,9 @@ cd  ~/tutorial150806
 google driveに置いてあります。
 講義中にDLしておいてください。
 
-[全データ](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
-
+[DLサイト1](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
+[DLサイト2](https://drive.google.com/a/pmi.riken.jp/folderview?id=0B5Oezz3obaJgfjlZczdzQmpZeUwydmtDU3dOUWwxVVhLaGdwM1FoVEFtWTlmdkdrWUFENFE&usp=sharing)
+[DLサイト3](https://www.dropbox.com/sh/znwmht9bkh147ms/AABzUHKybUhkcS_CIAZuTa5qa?dl=0)
 
 ###データ移動させ解凍しておく
 ダウンロードできたかどうかは、ブラウザの右上にあるDownloadsをクリックすると確認できます。ダウンロード完了後、以下のコマンドを実行して解凍してください。
@@ -129,6 +132,7 @@ bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 input.q1.fastq > input.sam
 
 
 出力結果
+
 ```
 iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fastq --un sample.un.out > sample.sam
 6164507 reads; of these:
@@ -138,8 +142,10 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
     4614272 (74.85%) aligned >1 times
 100.00% overall alignment rate
 ```
+
 #####samファイルの中身を覗いてみてみよう。
 先頭から五行表示
+
 ```
 iu@bio[tutorial150806] head -n5 sample.sam           [12:12午前]
 ```
@@ -206,15 +212,16 @@ ls -al
 #####Picard-toolsを使ったPCR duplicatesの除去
 
 ```
-
 picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 picard-tools MarkDuplicates INPUT=input.uq.sort.bam OUTPUT=input.uq.sort.drm.bam METRICS_FILE=input.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 ```
 
 出力結果
+
 ```
 iu@bio[tutorial150806] picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
-
+```
+```
 [Mon Aug 03 01:30:21 JST 2015] net.sf.picard.sam.MarkDuplicates INPUT=[sample.uq.sort.bam] OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics REMOVE_DUPLICATES=true ASSUME_SORTED=true VALIDATION_STRINGENCY=SILENT    PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
 [Mon Aug 03 01:30:21 JST 2015] Executing as iu@bio on Linux 3.13.0-57-generic amd64; OpenJDK 64-Bit Server VM 1.7.0_79-b14; Picard version: 1.105() JdkDeflater
 INFO	2015-08-03 01:30:22	MarkDuplicates	Start of doWork freeMemory: 30647024; totalMemory: 31457280; maxMemory: 620756992
@@ -291,18 +298,16 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 
 
 
-```
-
-```
 
 ----
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 
-```
 
+```
 macs14 -t sample.uq.drm.rmsk.bam  --name=Ctcf -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
 macs14 -t sample.sam  --name=Ctcf_before -c input.sam -f SAM -g hs -- wig
 ```
+
 ```
 iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
 INFO  @ Tue, 04 Aug 2015 00:49:18: 
@@ -318,44 +323,7 @@ INFO  @ Tue, 04 Aug 2015 00:49:18:
 # Large dataset will be scaled towards smaller dataset.
 # Range for calculating regional lambda is: 1000 bps and 10000 bps
  
-INFO  @ Tue, 04 Aug 2015 00:49:18: #1 read tag files... 
-INFO  @ Tue, 04 Aug 2015 00:49:18: #1 read treatment tags... 
-INFO  @ Tue, 04 Aug 2015 00:49:18: tag size: 36 
-INFO  @ Tue, 04 Aug 2015 00:49:23:  1000000 
-INFO  @ Tue, 04 Aug 2015 00:49:27: #1.2 read input tags... 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 tag size is determined as 36 bps 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 tag size = 36 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1  total tags in treatment: 1550235 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 user defined the maximum tags... 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 filter out redundant tags at the same location and the same strand by allowing at most 1 tag(s) 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1  tags after filtering in treatment: 1390243 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1  Redundant rate of treatment: 0.10 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1  total tags in control: 826805 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 user defined the maximum tags... 
-INFO  @ Tue, 04 Aug 2015 00:49:31: #1 filter out redundant tags at the same location and the same strand by allowing at most 1 tag(s) 
-INFO  @ Tue, 04 Aug 2015 00:49:32: #1  tags after filtering in control: 754511 
-INFO  @ Tue, 04 Aug 2015 00:49:32: #1  Redundant rate of control: 0.09 
-INFO  @ Tue, 04 Aug 2015 00:49:32: #1 finished! 
-INFO  @ Tue, 04 Aug 2015 00:49:32: #2 Build Peak Model... 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #2 number of paired peaks: 10458 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #2 finished! 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #2 predicted fragment length is 49 bps 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #2.2 Generate R script for model : Oct4_model.r 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #3 Call peaks... 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #3 shift treatment data 
-INFO  @ Tue, 04 Aug 2015 00:49:36: #3 merge +/- strand of treatment data 
-INFO  @ Tue, 04 Aug 2015 00:49:37: #3 call peak candidates 
-INFO  @ Tue, 04 Aug 2015 00:49:42: #3 shift control data 
-INFO  @ Tue, 04 Aug 2015 00:49:42: #3 merge +/- strand of control data 
-INFO  @ Tue, 04 Aug 2015 00:49:42: #3 call negative peak candidates 
-INFO  @ Tue, 04 Aug 2015 00:49:46: #3 use control data to filter peak candidates... 
-INFO  @ Tue, 04 Aug 2015 00:49:56: #3 Finally, 5679 peaks are called! 
-INFO  @ Tue, 04 Aug 2015 00:49:56: #3 find negative peaks by swapping treat and control 
-INFO  @ Tue, 04 Aug 2015 00:50:08: #3 Finally, 1638 peaks are called! 
-INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write output xls file... Oct4_peaks.xls 
-INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write peak bed file... Oct4_peaks.bed 
-INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write summits bed file... Oct4_summits.bed 
 INFO  @ Tue, 04 Aug 2015 00:50:08: #4 Write output xls file for negative peaks... Oct4_negative_peaks.xls 
 INFO  @ Tue, 04 Aug 2015 00:50:08: #5 Done! Check the output files! 
-
+/////中略/////
 ```
