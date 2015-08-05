@@ -131,4 +131,15 @@ All done. Cheers!
 ####解析結果を比較してみよう
 [![Gyazo](http://i.gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2.png)](http://gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2)
 
+####比較しやすいように同じplotに２つ描く
+
+```
+
+echo 'CTCF.uq.sort.bam	-1	"CTCF"'>list.txt
+echo 'sample.uq.sort.bam	-1	"Input"'>>list.txt
+
+```
+
+
+
 
