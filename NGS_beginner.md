@@ -276,7 +276,9 @@ ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモ
 
 ```
 intersectBed -abam sample.uq.sort.bam -b hg19.rmsk.2.bed -v > sample.uq.rmsk.bam
-intersectBed -abam input.uq.sort.bam -b hg19.rmsk.2.bed -v > input.uq.rmsk.bam```
+intersectBed -abam input.uq.sort.bam -b hg19.rmsk.2.bed -v > input.uq.rmsk.bam
+```
+
 
 ----
 
