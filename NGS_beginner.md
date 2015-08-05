@@ -174,6 +174,7 @@ The SAMファイルの情報一覧:
  - Read Quality
  - Program specific Flags (i.e. HI:i:0, MD:Z:66G6, etc.)
 
+###2. データの変換操作
 
 ####XSの情報を使って、データをクレンジング
 ゲノムに複数アライメントされうるreadは、どこのゲノム領域を読んだ配列か不確かなので、不確かな情報は除外しておく。
@@ -221,7 +222,9 @@ picard-tools MarkDuplicates INPUT=input.uq.sort.bam OUTPUT=input.uq.sort.drm.bam
 ```
 iu@bio[tutorial150806] picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
 ```
+
 ```
+
 [Mon Aug 03 01:30:21 JST 2015] net.sf.picard.sam.MarkDuplicates INPUT=[sample.uq.sort.bam] OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics REMOVE_DUPLICATES=true ASSUME_SORTED=true VALIDATION_STRINGENCY=SILENT    PROGRAM_RECORD_ID=MarkDuplicates PROGRAM_GROUP_NAME=MarkDuplicates MAX_SEQUENCES_FOR_DISK_READ_ENDS_MAP=50000 MAX_FILE_HANDLES_FOR_READ_ENDS_MAP=8000 SORTING_COLLECTION_SIZE_RATIO=0.25 READ_NAME_REGEX=[a-zA-Z0-9]+:[0-9]:([0-9]+):([0-9]+):([0-9]+).* OPTICAL_DUPLICATE_PIXEL_DISTANCE=100 VERBOSITY=INFO QUIET=false COMPRESSION_LEVEL=5 MAX_RECORDS_IN_RAM=500000 CREATE_INDEX=false CREATE_MD5_FILE=false
 [Mon Aug 03 01:30:21 JST 2015] Executing as iu@bio on Linux 3.13.0-57-generic amd64; OpenJDK 64-Bit Server VM 1.7.0_79-b14; Picard version: 1.105() JdkDeflater
 INFO	2015-08-03 01:30:22	MarkDuplicates	Start of doWork freeMemory: 30647024; totalMemory: 31457280; maxMemory: 620756992
@@ -258,7 +261,7 @@ intersectBed -abam input.uq.sort.drm.bam -b hg19.rmsk.2.bed -v > input.uq.drm.rm
 ----
 
 
-##4. アライメント後のデータの可視化
+##3. アライメント後のデータの可視化
 ###データをUCSC genome browserで見る
 
 ```
@@ -300,6 +303,7 @@ genomeCoverageBed -ibam input.uq.drm.rmsk.bam -bg -trackline -trackopts 'name="i
 
 
 ----
+
 ### 4. Peak Callに基づくタンパク質-DNA結合領域の検出
 
 
@@ -309,7 +313,10 @@ macs14 -t sample.sam  --name=Ctcf_before -c input.sam -f SAM -g hs -- wig
 ```
 
 ```
-iu@bio[tutorial150806] macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
+macs14 -t sample.uq.bam  --name=Oct4 -c input.uq.bam -f BAM -g hs -- wig 
+```
+
+```
 INFO  @ Tue, 04 Aug 2015 00:49:18: 
 # ARGUMENTS LIST:
 # name = Oct4
