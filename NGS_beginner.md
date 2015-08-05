@@ -40,12 +40,10 @@ gzip -d nazo.fastq.gz
 
 ```
 ---
+
 ##0. 今回のデータの取得とクオリティcheck
 
-
-fastqファイルを取得したら、shell環境で念のために中身のデータを確認してみる。
-
-head commandの復習: 中身をheadコマンドで確認してみると
+fastqファイルを取得したら、shell環境で念のために中身のデータを確認してみる（head commandの復習: 中身をheadコマンドで確認してみる）。
 
 ```
 head sample.fastq           
@@ -79,12 +77,6 @@ fastqc -o input_qc1/ input.fastq
 
 ```
 
-結果のhtmlファイルをみてみる。
-
-
-
-
-
 ####fastqx_toolkitを使ったQCフィルタリング
 QV>=20以上が80%あるreadを残す
 
@@ -102,6 +94,19 @@ fastqc -o sample_q1_qcout/ sample.q1.fastq
 fastqc -o input_q1_qcout/ input.q1.fastq
 
 ```
+
+###結果のhtmlファイルをクリック
+
+
+1. リード長に伴うシーケンシングスコアの推移の比較
+[![Gyazo](http://i.gyazo.com/7384c4b5bcd4076fa05c7c9bf4061b51.png)](http://gyazo.com/7384c4b5bcd4076fa05c7c9bf4061b51)
+
+2. 塩基バイアスの調査(トリムの必要あるか)
+[![Gyazo](http://i.gyazo.com/1df3e927a88b6d26930da65c18c29acc.png)](http://gyazo.com/1df3e927a88b6d26930da65c18c29acc)
+ 
+
+
+
 
 
 ----
@@ -141,6 +146,24 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
     4614272 (74.85%) aligned >1 times
 100.00% overall alignment rate
 ```
+---
+
+###裏課題
+
+暇なひと（上級者）は、sample.un.outのデータからどんな塩基配列がmapされなかったか調べてみよう。
+
+####software
+
+[DeconSeq](http://sourceforge.net/projects/deconseq/files/)
+
+####地味にやる
+wget "https://raw.githubusercontent.com/jimhester/fasta_utilities/master/scripts/fastq2fasta.pl"
+
+1. GGGenomeを使う（http://gggenome.dbcls.jp/ja/）
+2. [相同性検索をかける](http://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome)
+
+---
+
 
 #####samファイルの中身を覗いてみてみよう。
 先頭から五行表示
