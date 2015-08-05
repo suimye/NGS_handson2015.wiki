@@ -61,6 +61,20 @@ In install.packages(update[instlib == l, "Package"], l, contriburl = contriburl,
 
 ```
 
+####doMCが入って無いときのエラーメッセージ
+```
+Loading R libraries..Installing package into ‘/home/iu/R/x86_64-pc-linux-gnu-library/3.2’
+(as ‘lib’ is unspecified)
+Error in contrib.url(repos, type) : 
+  trying to use CRAN without setting a mirror
+Calls: install.packages -> grep -> contrib.url
+In addition: Warning message:
+In library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = TRUE,  :
+  there is no package called ‘doMC’
+Execution halted
+
+
+```
 
 ####pathが通っているか確認
 
@@ -77,20 +91,6 @@ ngs.plot.r -G hg19 -R genebody -C sample.uq.bam -O CTCF.genebody -T CTCF -L3000 
 
 
 ```
-Loading R libraries..Installing package into ‘/home/iu/R/x86_64-pc-linux-gnu-library/3.2’
-(as ‘lib’ is unspecified)
-Error in contrib.url(repos, type) : 
-  trying to use CRAN without setting a mirror
-Calls: install.packages -> grep -> contrib.url
-In addition: Warning message:
-In library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = TRUE,  :
-  there is no package called ‘doMC’
-Execution halted
-
-
-
-
-
 [bam_index_build2] fail to index the BAM file.
 Error in FUN(X[[i]], ...) : failed to build index
   file: sample.uq.bam
