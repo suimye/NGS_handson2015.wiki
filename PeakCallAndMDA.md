@@ -1,11 +1,11 @@
 ----
-# 5. Peak Callに基づくタンパク質-DNA結合領域の検出
+# 3. Peak Callに基づくタンパク質-DNA結合領域の検出
 
 今回の実習では、Biolinux8で利用できるMACS14を利用します。
 ノイズフィルタリングを行った前と後のデータでpeak callの結果を比較しましょう!!!
 
 
-###4.1 早速 MACSをかけてみる
+###3.1 早速 MACSをかけてみる
 ```
 #ノイズフィルタリング後のデータ
 macs14 -t sample.uq.drm.rmsk.bam  --name=sample -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
@@ -73,7 +73,7 @@ bedファイルはIGVでのpeak位置確認や、その他の解析のために�
 
 
 ---
-###4.2 Rを使ってMACSで行ったtag-shift peakのモデルの具合をcheckする
+###3.2 Rを使ってMACSで行ったtag-shift peakのモデルの具合をcheckする
 
 ```
 R --vanilla < sample_before_model.r
@@ -115,13 +115,13 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 
 
-#6. タンパク質-DNA結合領域(Peak)の配列解析
+#4. タンパク質-DNA結合領域(Peak)の配列解析
 
 ####1. IGVを使って、個々にしらべる。
 ####2. top100を使って、motif discoveryをする。
 
 
-##5.1 champion peakのTFBS searchをやってみよう
+##4.1 champion peakのTFBS searchをやってみよう
 
 - どうやら、MA_662がNo.1らしい。
 - IGVでMACS\_peak\_662をsearch.
@@ -161,14 +161,14 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 ---
 
-##5.2 motif discovery analysis
+##4.2 motif discovery analysis
 motif discovery analysisでは、得られたDNA配列からTFBS searchよりも発見的に配列の規則を見つけ出す手法
 
 1. Peak Callで得られたbedファイルから、fastaファイルを作成する
 2. fastaファイルをmulti fastaにする
 3. MEME-ChIPを使って、motif探索を行う
 
-###5.2.1 fastaファイルを作るための整形
+###fastaファイルを作るための整形
 
 ```
 #summitは、領域が小さいので、前後20bpほど追加する。
@@ -213,7 +213,7 @@ iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
 
 ```
 
-###5.2.2 Motif Discovery Analysis
+#Motif Discovery Analysis
 [MEME-ChIP](http://meme.ebi.edu.au/meme/doc/meme-chip.html)へアクセスする
 
 [![Gyazo](http://i.gyazo.com/7188aeee17e5b3ee5872fa2f3a213828.png)](http://gyazo.com/7188aeee17e5b3ee5872fa2f3a213828)
