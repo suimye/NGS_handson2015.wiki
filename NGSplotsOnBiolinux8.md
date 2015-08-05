@@ -97,6 +97,7 @@ ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -
  - -FL: カバレッジの計算する際のbinの大きさ
 
 ####sortされていないデータを用いたときのエラーメッセージ
+
 ```
 [bam_index_build2] fail to index the BAM file.
 Error in FUN(X[[i]], ...) : failed to build index
@@ -127,5 +128,7 @@ Wrapping results up...Done
 All done. Cheers!
 ```
 
+####解析結果を比較してみよう
+[![Gyazo](http://i.gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2.png)](http://gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2)
 
 
