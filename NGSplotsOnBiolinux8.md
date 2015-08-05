@@ -47,10 +47,10 @@ biocLite("BSgenome")
 ```
 
 
-####install時のwarning message
+#####install時のwarning message
 
 ```
-#BitSeqがインストールできていない状況、ただしprogramは最終的に動いた。
+#####BitSeqがインストールできていない状況、ただしprogramは最終的に動いた。
 * DONE (GenomeInfoDb)
 
 The downloaded source packages are in
@@ -58,10 +58,9 @@ The downloaded source packages are in
 Warning message:
 In install.packages(update[instlib == l, "Package"], l, contriburl = contriburl,  :
   installation of package ‘BitSeq’ had non-zero exit status
-
 ```
 
-####doMCが入って無いときのエラーメッセージ
+#####備考:doMCが入って無いときのエラーメッセージ
 ```
 Loading R libraries..Installing package into ‘/home/iu/R/x86_64-pc-linux-gnu-library/3.2’
 (as ‘lib’ is unspecified)
@@ -72,11 +71,9 @@ In addition: Warning message:
 In library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = TRUE,  :
   there is no package called ‘doMC’
 Execution halted
-
-
 ```
 
-####pathが通っているか確認
+###pathが通っているか確認
 
 ```
 iu@bio[ctcf] ngsplotdb.py list                                
@@ -84,12 +81,20 @@ ID   Assembly Species      EnsVer   NPVer    InstalledFeatures
 hg19 GRCh37   homo_sapiens 74.0     3.0      cgi,exon,genebody,tss,tes 
 ```
 
-####ngsplotにはデフォルトでhg19が入っているこれを用いて今回のデータを解析してみる  
-```
-ngs.plot.r -G hg19 -R genebody -C sample.uq.bam -O CTCF.genebody -T CTCF -L3000 -FL 200
-```
+###ngsplotにはデフォルトでhg19が入っているこれを用いて今回のデータを解析してみる  
 
+```
+iu@bio[ctcf] ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
+```
+ - -G: ゲノム(専用のデータがGDriveに落ちてる)
+ - -R: 解析region、いろいろ選べる。
+ - -C: 解析対象のbamファイル
+ - -O: outputフォルダの名前
+ - -T: plotの中のレジェンドにつく名前
+ - -L: 解析領域の前後に付け足す長さ
+ - -FL: カバレッジの計算する際のbinの大きさ
 
+####sortされていないデータを用いたときのエラーメッセージ
 ```
 [bam_index_build2] fail to index the BAM file.
 Error in FUN(X[[i]], ...) : failed to build index
@@ -97,15 +102,11 @@ Error in FUN(X[[i]], ...) : failed to build index
 Calls: headerIndexBam ... indexBam -> sapply -> sapply -> lapply -> FUN -> .Call
 Execution halted
 ```
-```
-samtools index sample.uq.bam 
-#sort sitenai to okorareru
-#moshikashite sorega gen in 
 
-iu@bio[ctcf] ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
 
 
 ####解析成功時のmessage
+
 ```
 iu@bio[ctcf] ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
 Configuring variables...
@@ -123,7 +124,6 @@ Saving results...Done
 Wrapping results up...Done
 All done. Cheers!
 ```
-
 
 
 
