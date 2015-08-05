@@ -134,9 +134,11 @@ All done. Cheers!
 ####比較しやすいように同じplotに２つ描く
 
 ```
+##making data file list 
+echo 'sample.uq.sort.bam	-1	"CTCF"'>list.txt
+echo 'input.uq.sort.bam	-1	"Input"'>>list.txt
 
-echo 'CTCF.uq.sort.bam	-1	"CTCF"'>list.txt
-echo 'sample.uq.sort.bam	-1	"Input"'>>list.txt
+ngs.plot.r -G hg19 -R genebody -C list.txt -O CTCFandCtrlgenebody -L 4000 -FL 200
 
 ```
 
