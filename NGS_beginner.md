@@ -19,8 +19,7 @@ google driveに置いてあります。
 講義中にDLしておいてください。
 
 [DLサイト1](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
-[DLサイト2](https://drive.google.com/a/pmi.riken.jp/folderview?id=0B5Oezz3obaJgfjlZczdzQmpZeUwydmtDU3dOUWwxVVhLaGdwM1FoVEFtWTlmdkdrWUFENFE&usp=sharing)
-[DLサイト3](https://www.dropbox.com/sh/znwmht9bkh147ms/AABzUHKybUhkcS_CIAZuTa5qa?dl=0)
+[DLサイト2](https://www.dropbox.com/sh/znwmht9bkh147ms/AABzUHKybUhkcS_CIAZuTa5qa?dl=0)
 
 ###データ移動させ解凍しておく
 ダウンロードできたかどうかは、ブラウザの右上にあるDownloadsをクリックすると確認できます。ダウンロード完了後、以下のコマンドを実行して解凍してください。
