@@ -65,17 +65,19 @@ fastq-dump -A SRR445816.sra
 という流れでアクセスすることで、ある研究 -> 個々のデータのGEO登録ナンバー =>NGSファイルの個々のナンバーまで到達すると得られるということです。
 
 ###GEO以外のデータベース
-[DRA](http://trace.ddbj.nig.ac.jp/dra/index.html)
+##[DRA](http://trace.ddbj.nig.ac.jp/dra/index.html)
+
  - fastqでデータが保持されているので、sraからの変換が要らない。
  - GEOのsraデータが破損している場合などにこちらでとれた経験あり。
 
 [![Gyazo](http://i.gyazo.com/e130aac29f4729340ed08fc911e2c282.png)](http://gyazo.com/e130aac29f4729340ed08fc911e2c282)
 - GSEナンバーを入れるときは、keywordのところへ
-
-[![Gyazo](http://i.gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4.png)](http://gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4)
 - fastqが保持されているので解析しやすい。
 
-[ENA](http://www.ebi.ac.uk/ena)
+[![Gyazo](http://i.gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4.png)](http://gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4)
+
+##[ENA](http://www.ebi.ac.uk/ena)
+
  - DRAと同様にfastqファイルを保持してくれている。
  - DRAがメンテナンス中のときはこちらを使う事も。
 
