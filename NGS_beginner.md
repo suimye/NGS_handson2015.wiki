@@ -152,11 +152,11 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
 
 暇なひと（上級者）は、sample.un.outのデータからどんな塩基配列がmapされなかったか調べてみよう。
 
-####software
+#### - software
 
 [DeconSeq](http://sourceforge.net/projects/deconseq/files/)
 
-####地味にやる
+#### - 地味にやる
 
 ```
 wget "https://raw.githubusercontent.com/jimhester/fasta_utilities/master/scripts/fastq2fasta.pl"
