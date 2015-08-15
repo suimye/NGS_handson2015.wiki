@@ -168,6 +168,12 @@ motif discovery analysisでは、得られたDNA配列からTFBS searchよりも
 2. fastaファイルをmulti fastaにする
 3. MEME-ChIPを使って、motif探索を行う
 
+###databaseの作成
+```
+makeblastdb -in hg19_chr17.fa -out hg19_chr17.fa -dbtype nucl -parse_seqids
+
+```
+
 ###fastaファイルを作るための整形
 
 ```
@@ -177,6 +183,9 @@ cat top50.bed |perl -e 'while(<>){my($chr,$st,$en,$id,$score)=split/\t/; $st=$st
 #top50のdataからdata rangeを使って、blastdbcmdのコマンドを作成する。
 
 cat top50.plus.bed|cut -f1,2,3,4|sed 's/\t/-/g'|sed 's/chr17-/blastdbcmd -db hg19_chr17.fa -entry all -range /' |sed 's/-MACS_/ >/'>top50fasta.sh
+
+#shell scriptを実行
+sh top50.fasta.sh
 
 ```
 
