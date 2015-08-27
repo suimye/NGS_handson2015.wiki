@@ -292,12 +292,17 @@ intersectBed -abam input.uq.sort.bam -b hg19.rmsk.2.bed -v > input.uq.rmsk.bam
 ```
 genomeCoverageBed -ibam sample.uq.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
 genomeCoverageBed -ibam input.uq.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,250,0' > input.bedGraph
+
+#さらに軽快なbigWigファイルへ変換する
+bedGraphToBigWig sample.bedGraph /home/genome/hg19/chromInfo.txt sample.bw
+bedGraphToBigWig input.bedGraph /home/genome/hg19/chromInfo.txt input.bw
+
 ```
 
 1. [UCSC genome browserへアクセス](https://genome.ucsc.edu/cgi-bin/hgGateway?hgsid=437767555_PYu2OZmUAhG5jdCG3P1ffOmUgmuA)
 2. hg19のゲノムトラックであることを確認
 3. manageCustomTracksを選択
-4. add custom tracksでbedGraphファイルを選択
+4. add custom tracksでbigWigファイルを選択
 5. 作成したbedGraphをsubmitする
 
 ####Upload中の画面
