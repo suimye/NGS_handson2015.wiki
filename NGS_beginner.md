@@ -189,7 +189,8 @@ The SAMファイルの情報一覧:
 
  - Read Name
  - SAM flag
- - chromosome (if read is has no alignment, there will be a "*" here)position (1-based index, "left end of read")
+ - chromosome (if read is has no alignment, there will be a "*" here)
+ - position (1-based index, "left end of read")
  - MAPQ (マッピングクオリティ, 0=non-unique, >10 probably unique)
  - CIGAR string (insertion (i.e. introns)がリードの中にあるか否かなどに重要。例えば、splicing junctionの決定などにも利用)
  - Name of mate (mate pair information for paired-end sequencing, often "=")
