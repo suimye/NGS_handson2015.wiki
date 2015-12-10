@@ -1,6 +1,8 @@
 ##Ngsplotのbiolinux8でのinstallと解析
 
-####NGSplotを利用する最大のオススメポイントは、アンカーとする場所（たとえば転写因子のゲノムワイドな結合部位）を指定し、その他のNGSデータのtag densityをそのアンカーから眺めることができるので、例えばpeak callの行い難いHistone修飾のChIP-seqデータなどのゲノムワイドな傾向を俯瞰することができます。また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、オリジナルのbedファイルを利用することもできますので、NGSデータの組み合わせ解析の一つとして取り合い易い方法です。
+####はじめに
+NGSplotを利用する最大のオススメポイントは、アンカーとする場所（たとえば転写因子のゲノムワイドな結合部位）を指定し、その他のNGSデータのtag densityをそのアンカーから眺めることができるので、例えばpeak callの行い難いHistone修飾のChIP-seqデータなどのゲノムワイドな傾向を**複数のデータを用いて俯瞰することができます。**
+また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、**オリジナルのbedファイル**を利用することもできますので、NGSデータの組み合わせ解析の一つとして取り合い易い方法です。
 
 
 [link](http://drive.google.com/drive/search?q=ngsplot)
@@ -146,3 +148,18 @@ ngs.plot.r -G hg19 -R genebody -C list.txt -O CTCFandCtrlgenebody -L 4000 -FL 20
 ```
 
 [![Gyazo](http://i.gyazo.com/45292ef35c1f9e881934bcfcc9842374.png)](http://gyazo.com/45292ef35c1f9e881934bcfcc9842374)
+
+
+##アンカーデータを指定する方法
+
+TSSやgenebodyだけでは面白くない。そんなあなたには、オリジナルのアンカーデータをbed fileで与える方法もあります。とても簡単で、アンカーファイルとして、bed形式のデータがあればOKです。
+
+例:anchor.bedファイルを準備した場合
+
+- "-E"で指定します。
+- CTCFのtag分布をanchor周りのデータを計算します。
+
+```
+ngs.plot.r -G hg19 -R bed -E anchor.bed -C ~/CTCF.sort.bam -O CTCF.distribution -T CTCF -L 3000 -FL 100 
+
+```
