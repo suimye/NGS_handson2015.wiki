@@ -124,7 +124,7 @@ bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 input.q1.fastq > input.sam
 -S: アライメント後の出力ファイル名の指定
 -p: 利用するスレッド数
 --un: ゲノムにアライメントされなかったfastqファイルを出力するファイル
-
+-N: アライメントの許容するミスマッチ数
 -5: 5'からトリムする場合の塩基数
 -3: 3'からトリムする場合の塩基数
 --qc-filter: fastqファイルのPhred Scoreに基づくfiltering (先にqc filteringしていない場合に用いる）
