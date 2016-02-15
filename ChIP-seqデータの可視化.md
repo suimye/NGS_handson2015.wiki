@@ -58,7 +58,7 @@ igvtoolsを用いたtdfファイルへの変換方法について説明する。
 1. sort済みbamファイル
 2. IGV genome browserのGUI, もしくは command line tool
 
-コマンドラインツールは[こちら](http://data.broadinstitute.org/igv/projects/downloads/igvtools_2.3.68.zip)からDLして、インストールする(ただしregistrationが必要)。
+コマンドラインツールは[こちら](http://data.broadinstitute.org/igv/projects/downloads/igvtools_2.3.68.zip)からDLして、インストールする(ただしregistrationが必要、現時点(2,2016)でJDK1.7が必要)。
 
 ####GUI版、tdfの作り方
 
@@ -78,7 +78,10 @@ igvtoolsを用いたtdfファイルへの変換方法について説明する。
 igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf hg19
 
 ```
-count: countingによるスコアリングデータへの変換を行う基本的にスライディングウインドでのスコアリングと考えて良い
+
+**引数について**
+
+- count: pileup read のcountingでwindow毎の平均値計算を行う。簡単なスライディングウインドでのスコアリングと考えて良い。
 - -z: スライディングサイズ。例では5bpごとのoverlapping slideで、window size 25bp内の塩基毎平均タグ数を計算し、その領域のスコアとする。
 - -w: windowサイズ。大きいほどへいたんなpeakになるが、スライディングサイズと同様大きいほどファイルサイズは小さくなる。
 - -e: tag extend size. そもそものinsert size (sequencingのDNAライブラリ作成時のDNA断片サイズ)を考慮することで、ChIPで沈降したDNAサイズを加味したread sequenceの伸長を行い、peak領域を実際の通りの積み上げになるようにする。sequencingする前に行ったDNA libraryのsize selectionや、最終産物のbioanalyzerの分布などをもとにこのサイズを決めるとよい。
