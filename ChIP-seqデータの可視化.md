@@ -60,19 +60,28 @@ igvtoolsを用いたtdfファイルへの変換方法について説明する。
 
 コマンドラインツールは[こちら](http://data.broadinstitute.org/igv/projects/downloads/igvtools_2.3.68.zip)からDLして、インストールする(ただしregistrationが必要)。
 
+GUI版、tdfの作り方
+[![https://gyazo.com/74350d8a8a535e63d8645dba371fee85](https://i.gyazo.com/74350d8a8a535e63d8645dba371fee85.png)](https://gyazo.com/74350d8a8a535e63d8645dba371fee85)
+
+上のように、Tools->Run igvtoolsを選択する。
+
+[![https://gyazo.com/fb01e8b2cc6585cff1c5cc4426619d75](https://i.gyazo.com/fb01e8b2cc6585cff1c5cc4426619d75.png)](https://gyazo.com/fb01e8b2cc6585cff1c5cc4426619d75)
+
+下記のコマンドラインの例と同様のパラメータが設定できるようになっている。window, binサイズなどを指定して、runを押す。
+
+
 
 コマンド例
 
 ```
-igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf mm10
+igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf hg19
 
 ```
 count: countingによるスコアリングデータへの変換を行う基本的にスライディングウインドでのスコアリングと考えて良い
 - -z: スライディングサイズ。例では5bpごとのoverlapping slideで、window size 25bp内の塩基毎平均タグ数を計算し、その領域のスコアとする。
 - -w: windowサイズ。大きいほどへいたんなpeakになるが、スライディングサイズと同様大きいほどファイルサイズは小さくなる。
 - -e: tag extend size. そもそものinsert size (sequencingのDNAライブラリ作成時のDNA断片サイズ)を考慮することで、ChIPで沈降したDNAサイズを加味したread sequenceの伸長を行い、peak領域を実際の通りの積み上げになるようにする。sequencingする前に行ったDNA libraryのsize selectionや、最終産物のbioanalyzerの分布などをもとにこのサイズを決めるとよい。
-
-
+- hg19: ゲノムの種類、バージョンを選択する。igvtoolsを入れたディレクトリ内に/genomes/というフォルダがあるので、その中にあるゲノムであればすぐに利用可能。無い場合は自分で染色体情報を集めて、同ディレクトリに入れておく。
 
 
 
