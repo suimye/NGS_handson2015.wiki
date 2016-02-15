@@ -60,7 +60,8 @@ igvtoolsを用いたtdfファイルへの変換方法について説明する。
 
 コマンドラインツールは[こちら](http://data.broadinstitute.org/igv/projects/downloads/igvtools_2.3.68.zip)からDLして、インストールする(ただしregistrationが必要)。
 
-GUI版、tdfの作り方
+####GUI版、tdfの作り方
+
 [![https://gyazo.com/74350d8a8a535e63d8645dba371fee85](https://i.gyazo.com/74350d8a8a535e63d8645dba371fee85.png)](https://gyazo.com/74350d8a8a535e63d8645dba371fee85)
 
 上のように、Tools->Run igvtoolsを選択する。
@@ -71,7 +72,7 @@ GUI版、tdfの作り方
 
 
 
-コマンド例
+####コマンド例
 
 ```
 igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf hg19
