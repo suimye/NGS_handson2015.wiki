@@ -1,0 +1,45 @@
+#3. アライメント後のデータの可視化
+
+UCSC genome browserは、米国カルフォルニア大学サンタクルズ校が提供するオンラインゲノムブラウザです。ENCODEプロジェクトをはじめ、FANTOM、その他の世界規模のリソースプロジェクトがデータをUCSC上に公開しているので、公共データベースとご自分のデータをweb上で比較をするには便利です。一方で、IGVは、Broad Instituteが提供するゲノムブラウザで、local PCにインストールして利用することができます。tdfファイルとよばれるIGV専用ファイル形式に変換する事で、自分のデータをストレスが少なく閲覧することができる良ツールです。
+
+
+##3.1. データをUCSC genome browserで見る
+
+
+```
+genomeCoverageBed -ibam sample.uq.rmsk.bam -bg -trackline -trackopts 'name="sample" color=250,0,0' > sample.bedGraph
+genomeCoverageBed -ibam input.uq.rmsk.bam -bg -trackline -trackopts 'name="input" color=250,250,0' > input.bedGraph
+
+#さらに軽快なbigWigファイルへ変換する
+bedGraphToBigWig sample.bedGraph /home/genome/hg19/chromInfo.txt sample.bw
+bedGraphToBigWig input.bedGraph /home/genome/hg19/chromInfo.txt input.bw
+
+```
+
+1. [UCSC genome browserへアクセス](https://genome.ucsc.edu/cgi-bin/hgGateway?hgsid=437767555_PYu2OZmUAhG5jdCG3P1ffOmUgmuA)
+2. hg19のゲノムトラックであることを確認
+3. manageCustomTracksを選択
+4. add custom tracksでbigWigファイルを選択
+5. 作成したbedGraphをsubmitする
+
+####Upload中の画面
+[![Gyazo](http://i.gyazo.com/4d6e20f7a810dc4addbd836792e571f1.png)](http://gyazo.com/4d6e20f7a810dc4addbd836792e571f1)
+
+6. uploadが完了すれば次のような画面になるので、go genome browserをクリック
+[![Gyazo](http://i.gyazo.com/398c65eb9e0a049d99e5273f548a0c93.png)](http://gyazo.com/398c65eb9e0a049d99e5273f548a0c93)
+
+**なおこの画面では、自分が入れたファイル（custom track）を管理することができる**
+- カスタムトラックの追加
+- カスタムトラックの削除
+- 名前をクリックすれば名前を変更可能
+
+7. zoom out x100
+
+[![Gyazo](http://i.gyazo.com/e610094a7ead2b870e9484b3eab7e282.png)](http://gyazo.com/e610094a7ead2b870e9484b3eab7e282)
+
+8. カスタムトラックのところで、右クリック。**dense**から**full**に変更する
+ - ブラウザの下にあるCustom Tracksのところからも操作可能
+
+9. TP53を入力し、GOを押す。
+
+[![Gyazo](http://i.gyazo.com/9b7b6ac7489171c472af3ed3631a19f8.png)](http://gyazo.com/9b7b6ac7489171c472af3ed3631a19f8)
