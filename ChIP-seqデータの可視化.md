@@ -43,3 +43,37 @@ bedGraphToBigWig input.bedGraph /home/genome/hg19/chromInfo.txt input.bw
 9. TP53を入力し、GOを押す。
 
 [![Gyazo](http://i.gyazo.com/9b7b6ac7489171c472af3ed3631a19f8.png)](http://gyazo.com/9b7b6ac7489171c472af3ed3631a19f8)
+
+
+
+##3.2 IGVの使い方
+
+igvtoolsを用いたtdfファイルへの変換方法について説明する。
+
+[IGVtoolsの使い方](https://www.broadinstitute.org/software/igv/igvtools_commandline)
+
+
+**準備するもの**
+
+1. sort済みbamファイル
+2. IGV genome browserのGUI, もしくは command line tool
+
+コマンドラインツールは[こちら](http://data.broadinstitute.org/igv/projects/downloads/igvtools_2.3.68.zip)からDLして、インストールする(ただしregistrationが必要)。
+
+
+コマンド例
+
+```
+igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf mm10
+
+```
+count: countingによるスコアリングデータへの変換を行う基本的にスライディングウインドでのスコアリングと考えて良い
+- -z: スライディングサイズ。例では5bpごとのoverlapping slideで、window size 25bp内の塩基毎平均タグ数を計算し、その領域のスコアとする。
+- -w: windowサイズ。大きいほどへいたんなpeakになるが、スライディングサイズと同様大きいほどファイルサイズは小さくなる。
+- -e: tag extend size. そもそものinsert size (sequencingのDNAライブラリ作成時のDNA断片サイズ)を考慮することで、ChIPで沈降したDNAサイズを加味したread sequenceの伸長を行い、peak領域を実際の通りの積み上げになるようにする。sequencingする前に行ったDNA libraryのsize selectionや、最終産物のbioanalyzerの分布などをもとにこのサイズを決めるとよい。
+
+
+
+
+
+
