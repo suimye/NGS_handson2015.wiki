@@ -22,16 +22,17 @@ get outputボタンを押す。
 
 
 
-#解凍などのデータの下処理
+###解凍などのデータの下処理
 
 ```
+
 #ファイルサイズを確認しておく
 ls -lath
 #結果
 drwxr-xr-x   3 suimye  staff   102B  8  3 01:59 .
 -rw-r--r--@  1 suimye  staff    57M  8  3 01:58 hg19.rmsk.bed.gz
 drwxr-xr-x  49 suimye  staff   1.6K  7 28 18:49 ..
-```
+
 
 #gzipコマンドで解凍
 
