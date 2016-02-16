@@ -2,7 +2,7 @@
 
 ####はじめに
 NGSplotを利用する最大のオススメポイントは、アンカーとする場所（たとえば転写因子のゲノムワイドな結合部位）を指定し、その他のNGSデータのtag densityをそのアンカーから眺めることができるので、例えばpeak callの行い難いHistone修飾のChIP-seqデータなどのゲノムワイドな傾向を**複数のデータを用いて俯瞰することができます。**
-また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、**オリジナルのbedファイル**を利用することもできますので、NGSデータの組み合わせ解析の一つとして取り合い易い方法です。
+また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、**オリジナルのbedファイル**を利用することもできますので、NGSデータの組み合わせ解析の一つとして取り扱いやすい方法です。
 
 
 [link](http://drive.google.com/drive/search?q=ngsplot)
@@ -43,7 +43,7 @@ source ~/.bashrc
 
 ```
 source("http://bioconductor.org/biocLite.R")
-install.packages("doMC") #ミラーはchina2を選択
+install.packages("doMC") #ミラー選択によってDLできないことがあるのでできなかった場合はミラーを変えて最トライ。
 biocLite("caTools", dep=T)
 install.packages("utils", dep=T)　#R3.0以降はutilsは、必要ない
 biocLite("ShortRead")
