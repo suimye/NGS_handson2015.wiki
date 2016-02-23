@@ -18,9 +18,7 @@ cd  ~/tutorial150806
 google drive,dropboxに置いてあります。
 講義中にDLしておいてください。
 
-[DLサイト1](https://drive.google.com/open?id=0B4oXGzAZTVKeflFlRjlXV3V3dGo5elhTbm9RVUtiVFdodVA0cU1aRVRVYVZES3JkNzZ2bWM)
-[DLサイト2](https://www.dropbox.com/sh/znwmht9bkh147ms/AABzUHKybUhkcS_CIAZuTa5qa?dl=0)
-[DLサイト3](https://onedrive.live.com/redir?resid=ADE87EC61F6262F2!107&authkey=!ALqrCYMQCqTQXBs&ithint=folder%2cgz)
+[DLサイト1](http://tinyurl.com/gqqbahb)
 [DLサイト4](http://data.dbcls.jp/~inutano/kaeru)
 
 ###データ移動させ解凍しておく
