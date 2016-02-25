@@ -208,14 +208,24 @@ The SAMファイルの情報一覧:
 wc sample.sam
 25003
 
+#headerをべつにとっておく
+cat sample.sam |perl -e 'while(<>){print $_ if(/\@SQ||\@PG/);}' >sample.header.txt
+
 #2カ所以上でmappingされるreadの数
 grep "XS" sample.sam > sample.multi.sam 
-wc sample.multi.sam
+wc sample.multi.sam.old 
 2515
 
+
 #multi-mappedを除く。
-grep -v "XS" sample.sam > sample.uq.sam
-grep -v "XS" input.sam > input.uq.sam
+grep -v "XS" sample.sam > sample.sam.old
+grep -v "XS" input.sam > input.sam.old
+
+
+#headerを結合させる
+cat sample.header.txt sample.sam.old >sample.uq.sam
+cat input.header.txt input.sam.old >input.uq.sam
+
 ```
 
 
