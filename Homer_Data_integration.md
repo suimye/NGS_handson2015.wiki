@@ -45,9 +45,17 @@ cat TSA_H3K9K14Ac.after.bam_peaks.bed |perl -e 'while(<>){ chomp; @array=split/\
 cat SAHA_H3K9K14Ac.after.bam_peaks.bed |perl -e 'while(<>){chomp; @array=split/\t/; print "chr$array[0]\t$array[1]\t$array[2]\t$array[4]\t$array[3]\n"}'>SAHA_H3K9K14Ac.mspeaks.bed 
 ```
 
+#HOMER bed形式にする
+
+```
+bed2pos.pl　Ctrl_H3K9K14Ac.mspeaks.bed >Ctrl_H3K9K14Ac.mspeaks.hb
+bed2pos.pl　TSA_H3K9K14Ac.mspeaks.bed >TSA_H3K9K14Ac.mspeaks.hb
+bed2pos.pl　SAHA_H3K9K14Ac.mspeaks.bed >SAHA_H3K9K14Ac.mspeaks.hb
+
+```
 #####次に、3つのデータから、peakのみつかる全ての領域についての情報を1つのファイルで得る。
 
-> mergePeaks -d given Ctrl_H3K9K14Ac.mspeaks.bed TSA_H3K9K14Ac.mspeaks.bed SAHA_H3K9K14Ac.mspeaks.bed >mergedH3K9K14Ac_cts.txt
+> mergePeaks -d given Ctrl_H3K9K14Ac.mspeaks.hb TSA_H3K9K14Ac.mspeaks.hb SAHA_H3K9K14Ac.mspeaks.hb >mergedH3K9K14Ac_cts.txt
 
 [![https://gyazo.com/f499f74a1008cc00aafa430e3385443e](https://i.gyazo.com/f499f74a1008cc00aafa430e3385443e.png)](https://gyazo.com/f499f74a1008cc00aafa430e3385443e)
 
