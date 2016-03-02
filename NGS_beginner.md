@@ -244,9 +244,9 @@ ls -al
 
 ```
 
-##### optional: Picard-toolsを使ったPCR duplicatesの除去
+##### 積極的におすすめ: Picard-toolsを使ったPCR duplicatesの除去
 
-上記までのクレンジングしてもなお、peak callをした時にセントロメアや、テロメア、GCリッチな配列、ホモポリマーなどの領域に大きなpeakが検出されてしまう場合、PCR duplicateの除去をオススメする。
+上記までのクレンジングしてもなお、peak callをした時にセントロメアや、テロメア、GCリッチな配列、ホモポリマーなどの領域に大きなpeakが検出されてしまう場合、PCR duplicateの除去を(積極的に)オススメする。
 
 ```
 picard-tools MarkDuplicates INPUT=sample.uq.sort.bam OUTPUT=sample.uq.sort.drm.bam METRICS_FILE=sample.uq.sort.metrics AS=true REMOVE_DUPLICATES=true VALIDATION_STRINGENCY=SILENT
@@ -280,6 +280,18 @@ INFO	2015-08-03 01:30:46	MarkDuplicates	After output close freeMemory: 507489848
 Runtime.totalMemory()=512753664
 
 ```
+
+####積極的にオススメ: blacklistを使ったartifact配列除去
+ChIP-seq解析で高頻度にみつかるゲノム領域が[blacklistとして公開](https://sites.google.com/site/anshulkundaje/projects/blacklists)されている。「InputやIgGコントロールを利用しているから後から除くので安心」などと思わずに、私は先に除くことをお勧めする。経験上そのような部分はInput, IgGコントロールをbackgroundに用いてもpeak callされる。理由は正確に分からないが、おそらくsonicationの不均一biasや、technicalなbiasと思われる。
+
+除去方法はintersectBed等を用いる。
+
+
+```
+intersectBed -abam sample.uq.sort.bam -b wgEncodeDacMapabilityConsensusExcludable.bed -v > sample.uq.bk.bam
+
+```
+
 
 ####Optional: bamファイルから、ゲノム上のrepeat領域を除く
 ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
