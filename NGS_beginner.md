@@ -288,6 +288,7 @@ ChIP-seq解析で高頻度にみつかるゲノム領域が[blacklistとして�
 
 
 ```
+
 intersectBed -abam sample.uq.sort.bam -b wgEncodeDacMapabilityConsensusExcludable.bed -v > sample.uq.bk.bam
 
 ```
