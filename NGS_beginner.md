@@ -281,8 +281,9 @@ Runtime.totalMemory()=512753664
 
 ```
 
-####bamファイルから、ゲノム上のrepeat領域を除く
+####Optional: bamファイルから、ゲノム上のrepeat領域を除く
 ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
+ただし、転写因子によってはrepeat領域にpeakをもつ場合や、promoter領域などにCpGアイランドがある場合に、このfilteringが強烈すぎる場合がある。peakを眺めつつ除去するか否かは判断する必要がある。
 
 - [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
