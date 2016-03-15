@@ -88,5 +88,24 @@ igvtools count -z 5 -w 25 -e 250 test.sorted.bam test.tdf hg19
 - hg19: ゲノムの種類、バージョンを選択する。igvtoolsを入れたディレクトリ内に/genomes/というフォルダがあるので、その中にあるゲノムであればすぐに利用可能。無い場合は自分で染色体情報を集めて、同ディレクトリに入れておく。
 
 
+## IGVでの可視化の際に、million readで正規化する
 
+表題のままですが、データ間の比較を行うためにmillion readで規格化することが重要です。
+
+[![https://gyazo.com/6ebe42203a089fe228276dc5a2801ad4](https://i.gyazo.com/6ebe42203a089fe228276dc5a2801ad4.png)](https://gyazo.com/6ebe42203a089fe228276dc5a2801ad4)
+
+そのためには、tdfファイルにする必要性がありますので (bamファイルでもなるのかな？)、事前にtdfファイルに変換してください。ただし、normalizeしたデータを表示するときは、あらかじめ下記の手順を実施したあとでないと、規格化できていません。
+
+##### 手順
+
+- view
+- preferences
+- Tracks
+- Normalize Coverage Data
+
+
+[![https://gyazo.com/d0d4f6245fa1debc2100820594259914](https://i.gyazo.com/d0d4f6245fa1debc2100820594259914.png)](https://gyazo.com/d0d4f6245fa1debc2100820594259914)
+
+するとこのように、規格化された値で表示されるようになります（比較的に小さな値になってきます）。
+試しにpreferenceの変更前後で比較して見るとよいでしょう。
 
