@@ -16,10 +16,32 @@ Homerのページは迷子になりやすいので、直リンク。
 
 #### 以下の順番で紹介します。
 
+0. HOMERのinstall
 1. peakをmergeする。
 2. peak情報のregionについて再カウントして変動peak解析
 3. mergeしたpeakにannotationする。
 
+## homer install
+
+##### installのマニュアル
+
+> http://homer.salk.edu/homer/introduction/install.html
+
+## HOMER install
+requirementについては詳しく説明しないので、xcodeなどインストールされていることを確かめてから実行する。
+
+
+#####  installの実行
+
+###### homer folderをinstallしたいところにつくる、下記ではすでに~/binというfolderが存在し、その中に各種の実行ファイルをインストールしていっているので、このbinフォルダにhomer専用のfolderを作っておいて、pathを通して利用することにする
+
+```
+mkdir ~/bin/homer
+cd ~/bin/homer
+```
+##### install scriptの取得
+
+> wget http://homer.salk.edu/homer/configureHomer.pl
 
 
 ## 1. peak領域の融合
@@ -311,4 +333,3 @@ Lizt-2:bam_bed suimye$ annotatePeaks.pl mergedH3K9K14Ac_cts.txt hg19 >mergedH3K9
 	Outputing Annotation File...
 	Done annotating peaks file
 ````
-
