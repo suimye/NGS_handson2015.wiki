@@ -9,6 +9,8 @@ NGSplotを利用する最大のオススメポイントは、アンカーとす�
 
 [Ngsplot-2.47をDL](https://drive.google.com/folderview?id=0B1PVLadG_dCKN1liNFY0MVM1Ulk&usp=sharing)
 
+[Ngsplot用の作成済みgenomeデータベース](https://drive.google.com/folderview?id=0B1PVLadG_dCKNEsybkh5TE9XZ1E&usp=sharing)
+
 >雑感、doMCのパッケージがミラー先によってinstallできない印象がある。
 >それ以外は、大きくこけるところは無くinstallできる模様
 >R version 3.2.0 (2015-04-16) -- "Full of Ingredients"
