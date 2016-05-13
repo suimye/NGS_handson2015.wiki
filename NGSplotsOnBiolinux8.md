@@ -101,6 +101,10 @@ ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -
  - -L: 解析領域の前後に付け足す長さ
  - -FL: カバレッジの計算する際のbinの大きさ
 
+### 160513追記 -Dオプション
+ - -D: Gene database: ensembl(default), refseq
+
+
 ####sortされていないデータを用いたときのエラーメッセージ
 
 ```
