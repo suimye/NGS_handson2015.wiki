@@ -43,8 +43,12 @@ cd ~/bin/homer
 
 > wget http://homer.salk.edu/homer/configureHomer.pl
 
+> chmod 755 configureHomer.pl
+> ./configureHomer.pl -install
+
 
 ## 1. peak領域の融合
+あらかじめ、MACSなどのpeak call softwareで出力した複数のpeakデータ (bedファイル)を融合させ、peak間で一致する領域や不一致な領域を調べて１つのファイルにしておく。
 
 >mergePeaks -d <maximum distance to merge> <peak file1> <peak file2> <peak file3> 
 >
@@ -95,7 +99,7 @@ tail -n +2 all.mergedH3K9K14Ac_cts.bed > all.mergedH3K9K14Ac_cts.nh.bed
 
 - ベン図の作成
 - サンプル間のpeakの類似性についてグローバルに見る指標をくれる
-	1. filename.logPvalue.matrix.txt (超幾何分布に基づく対数変換p_value, 正の値は、divergenceの指標) 
+	1. filename.logPvalue.matrix.txt (超幾何分布に基づく対数変換p_value) 
 	2. filename.logRatio.matrix.txt (期待値に対する倍差の対数変換値)
 	3. filename.count.matrix.txt (超過分布のために利用したカウント数)
 
