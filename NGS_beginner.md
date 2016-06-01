@@ -209,7 +209,11 @@ wc sample.sam
 25003
 
 #headerをべつにとっておく
+##perlワンライナーを使った方法##
 cat sample.sam |perl -e 'while(<>){print $_ if(/\@SQ||\@PG/);}' >sample.header.txt
+##samtoolsを使ったやり方の場合###
+cat sample.sam | samtools -h >sample.header.txt
+
 
 #2カ所以上でmappingされるreadの数
 grep "XS" sample.sam > sample.multi.sam 
