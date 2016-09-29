@@ -100,9 +100,10 @@ ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -
  - -C: 解析対象のbamファイル
  - -O: outputフォルダの名前
  - -T: plotの中のレジェンドにつく名前
- - -L: 解析領域の前後に付け足す長さ
- - -FL: カバレッジの計算する際のbinの大きさ
-
+ - -L: 指定した領域（例えばgene bodyやTSS）の前後から何bp付け足すか。x軸の領域が決まる。
+ - -FL: ~~カバレッジの計算する際のbinの大きさ~~ FLはフラグメント (Insert)サイズ(3'側に付け足すタグ伸長ため)を入力するところです。
+ - -N: Nに数字を指定した場合、 N x FLが上記のLになる。
+ 
 ### 160513追記 -Dオプション
  - -D: Gene database: ensembl(default), refseq
 
