@@ -1,6 +1,6 @@
-## 2. ChIP-seqデータのGEOからの取得方法 
+## 2. ChIP-seqデータのGEOからの取得方法  
 論文から、GSEナンバーをcheck。GEOから検索します。
-今回は、SoufiらのiPS細胞に関する2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）から**Oct4のChIP-seqデータに興味をもった**と仮定して、データを取得してみよう。
+今回は、SoufiらのiPS細胞に関する2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）から**Oct4のChIP-seqデータに興味をもった**と仮定して、データを取得してみましょう。
 [![Gyazo](http://i.gyazo.com/7c5cbbc731f0cecf4aabbede890d4214.png)](http://gyazo.com/7c5cbbc731f0cecf4aabbede890d4214)
 文献の中には、GSEナンバーが書いてあります。
 [![Gyazo](http://i.gyazo.com/363b31fd3448c9d967c745a227a69d12.png)](http://gyazo.com/363b31fd3448c9d967c745a227a69d12)
@@ -26,8 +26,13 @@ GSEはSeriesAccessionなので、その論文の著者がGEOにシリーズと�
 従って、iPS細胞のOct4に関連するChIP-seqデータが欲しいという漠然とした検索対象でGEOから探すよりも、論文を読んで、研究デザインに基づいて情報を抽出する方が確実な再解析できると思います。もちろん、データ先導的な解析をしたい場合は、前者のような方法も有効ですがその場合はもう少し自動的にデータをフィルタリングするなどの工夫を行って、大量のデータを取得する方が望ましいでしょう。
 
 ---
-###GEOからのダウンロード
-ここではGEOの使い方をお話しいたしますが、実際にダウンロードするのは他のテストデータになります。説明だけですが、初心者にはとてもややこしいGSEナンバーからGSMナンバー、SRXナンバーの捌き方を説明しますので、よく聴いておいてください。
+###GEOからのダウンロード  
+
+ここではGEOの使い方をお話しいたしますが、実際にダウンロードして解析するのは、他のテストデータになります。NGSデータなどのリポジトリのデータは、  
+>  GSEナンバー => GSMナンバー => SRX => SRRナンバー (NGSデータの固有番号)
+
+という、ある研究 -> 個々のデータのGEO登録ナンバー =>NGSファイルという階層で構成されています。
+
 
 
 [![Gyazo](http://i.gyazo.com/399f7e974b66187a22b4a8f9c4835614.png)](http://gyazo.com/399f7e974b66187a22b4a8f9c4835614)
@@ -40,35 +45,34 @@ URL下段には、Download familyや、Supplemental filesとして色々なデ�
 - GSE36570_DBRs.bed.gz	2.9 Kb	(ftp)(http) BED
 - GSE36570_RAW.tar	3.4 Gb	(http)(custom)TAR (of BED, BW)
 
-これらのデータは、生データ(NGSデータ)をグループとしてftpに置いてあるデータや、NGS解析仮定でなんらかの処理が行われたデータ(processed data、ここではBEDファイル)が登録されています。注意するべきは、processed dataは、どんなデータ形式をGEOに置くかは**特に取り決めがあるわけではありません。**解析したデータを公開する目的で著者らが好き勝手におけるものなので、論文によって置かれているデータの形式などが違います。
+これらのファイルは、生データ(NGSデータ)をグループとしてftpに置いてあるものや、NGS解析の過程でなんらかの処理がなされたファイル(processed data、ここではBEDファイル)が登録されています。Processed dataは、どんなデータ形式をGEOに置くかは**特に取り決めがあるわけではない**データで、登録者が論文に報告する際に要求されたデータや解析に使用したデータです。つまりエントリーごとに、置かれているデータもそのファイル形式も違います。
 
-今回のように１サンプルのダウンロードの場合はDownload familyからが便利です。この項目には、サンプル毎にリンクと**そのサンプルの研究における名前**が書かれてあり、大変便利です。この**GSMナンバーをクリック**し、次のページの下段にある**SRXナンバー**をクリックすればダウンロードできますが、**今回は割愛します。**
+１サンプルのダウンロードの場合はDownload familyからが便利です。この項目には、サンプル毎にリンクと**そのサンプルの研究における名前**が書かれてあり、大変便利です。**GSMナンバーをクリック**し、次のページの下段にある**SRXナンバー**をクリックすればダウンロードすることができます。
 
-クリック以外のダウンロード方法
+## 捕捉: クリック以外のダウンロード方法
 
-```
-1. wgetを利用する
-#SRRナンバーのURLをコピー (wget利用する、NCBI toolkitを使う)
-wget -nd ftp://ftp-trace.ncbi.nlm.nih.gov/sra/sra-instant/reads/ByExp/sra/SRX%2FSRX130%2FSRX130060/SRR445816/SRR445816.sra
+1. wgetを利用する  
+wget というコマンドがインストールされていれば、次のコマンドでダウンロードすることができます。SRRナンバーのURLをコピー (wget利用する、NCBI toolkitを使う)しておき、次のようにコマンドを実行します。
+
+> wget -nd ftp://ftp-trace.ncbi.nlm.nih.gov/sra/sra-instant/reads/ByExp/sra/SRX%2FSRX130%2FSRX130060/SRR445816/SRR445816.sra
+
 #ダウンロード後に、sraファイルを解凍する。
-fastq-dump　SRR445816.sra 
 
-2. SRRナンバーを引き出してfastq-dump -Aを利用する(NCBI toolkitだけを使う、低速)
-fastq-dump -A SRR445816.sra
-#sraファイルを探し出し、ダウンロードしつつ解凍もしてくれる。
+> fastq-dump　SRR445816.sra 
 
-```
+2. SRRナンバーを使って、fastq-dump -Aを利用する (NCBI toolkitを使う)  
+
+NCBI toolkitを使ったダウンロード方法です。sraファイルをダウンロードしつつ解凍もしてくれます。
+
+> fastq-dump -A SRR445816.sra
 
 
-重要なのは、NGSデータなどのリポジトリのデータは、
-- GSEナンバー => GSMナンバー => SRX => SRRナンバー (NGSデータの名前)
-という流れでアクセスすることで、ある研究 -> 個々のデータのGEO登録ナンバー =>NGSファイルの個々のナンバーまで到達すると得られるということです。
+# GEO以外のデータベース
 
-###GEO以外のデータベース
-##[DRA](http://trace.ddbj.nig.ac.jp/dra/index.html)
+## [DRA](http://trace.ddbj.nig.ac.jp/dra/index.html)
 
  - fastqでデータが保持されているので、sraからの変換が要らない。
- - GEOのsraデータが破損している場合などにこちらでとれた経験あり。
+ - GEOのsraデータが破損している場合などにこちらのfastqファイルは破損していなかったなどの経験あり。
 
 [![Gyazo](http://i.gyazo.com/e130aac29f4729340ed08fc911e2c282.png)](http://gyazo.com/e130aac29f4729340ed08fc911e2c282)
 - GSEナンバーを入れるときは、keywordのところへ
@@ -76,8 +80,7 @@ fastq-dump -A SRR445816.sra
 
 [![Gyazo](http://i.gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4.png)](http://gyazo.com/f141f2180911bdcd0c45a9c6ce033ec4)
 
-##[ENA](http://www.ebi.ac.uk/ena)
+## [ENA](http://www.ebi.ac.uk/ena)
 
  - DRAと同様にfastqファイルを保持してくれている。
  - DRAがメンテナンス中のときはこちらを使う事も。
-
