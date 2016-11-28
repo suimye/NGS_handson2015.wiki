@@ -88,7 +88,7 @@ ID   Assembly Species      EnsVer   NPVer    InstalledFeatures
 hg19 GRCh37   homo_sapiens 74.0     3.0      cgi,exon,genebody,tss,tes 
 ```
 
-###ngsplotにはデフォルトでhg19が入っているこれを用いて今回のデータを解析してみる  
+###ngsplotにはデフォルトでhg19のゲノム情報が入っている。これを用いて今回のデータを解析してみる。
 
 ```
 ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
