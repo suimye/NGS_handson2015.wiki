@@ -7,10 +7,10 @@ Ngsplotを行うと、zipファイルで出力されますので、解凍する�
 ##NGSplotデータを作成する
 
 ####list.txtを作成##################################
-> echo 'Ctrl.drm.blst.rmsk.bam	-1	"Ctrl"'>K9K14list.txt
-> echo 'TSA1.drm.blst.rmsk.bam	-1	"TSA1"'>>K9K14list.txt
-> echo 'SAHA1.drm.blst.rmsk.bam	-1	"SAHA1"'>>K9K14list.txt
->ngs.plot.r -G hg19 -R genebody -C K9K14list.txt -O H3K9K14Acpeaks -L 4000 -FL 200
+> echo 'Ctrl.drm.blst.rmsk.bam	-1	"Ctrl"'>K9K14list.txt  
+> echo 'TSA1.drm.blst.rmsk.bam	-1	"TSA1"'>>K9K14list.txt  
+> echo 'SAHA1.drm.blst.rmsk.bam	-1	"SAHA1"'>>K9K14list.txt  
+>ngs.plot.r -G hg19 -R genebody -C K9K14list.txt -O H3K9K14Acpeaks -L 4000 -FL 200  
 
 H3K4K14Acpeaks.zipが生成されているので解凍
 
