@@ -1,6 +1,6 @@
 #Ngsplotの出力データからの統合化プロセス
 
-Ngsplot後、zipファイルが生成されているので、解凍すると中にheatmapを作成する時に利用したRデータがそのまま保存されている。そのデータを利用して、heatmapで割り当てた、genebody-ChIPpeakの関係を抽出することが可能です。
+Ngsplotを行うと、zipファイルで出力されますので、解凍すると中にheatmapを作成する時に利用したRデータがそのまま保存されています。このデータを利用して、heatmapで割り当てたgenebody-ChIPpeakの関係を抽出することが可能です。
 
 
 
