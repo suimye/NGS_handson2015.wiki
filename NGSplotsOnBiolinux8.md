@@ -1,21 +1,19 @@
-##Ngsplotのbiolinux8でのinstallと解析
+## Ngsplotのbiolinux8でのinstallと解析  
 
-####はじめに
-NGSplotを利用する最大のオススメポイントは、アンカーとする場所（たとえば転写因子のゲノムワイドな結合部位）を指定し、その他のNGSデータのtag densityをそのアンカーから眺めることができるので、例えばpeak callの行い難いHistone修飾のChIP-seqデータなどのゲノムワイドな傾向を**複数のデータを用いて俯瞰することができます。**
-また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、**オリジナルのbedファイル**を利用することもできますので、NGSデータの組み合わせ解析の一つとして取り扱いやすい方法です。
+#### はじめに  
+NGSplotを利用する最大のオススメポイントは、アンカーとする場所（たとえば転写因子のゲノムワイドな結合部位）を指定し、その他のNGSデータのtag densityをそのアンカーから眺めることができるので、例えばpeak callの行い難いHistone修飾のChIP-seqデータなどのゲノムワイドな傾向を**複数のデータを用いて俯瞰することができます。**  
+また、アンカーは、Ngsplotの著者が用意しているtss, miRNA, ncRNA, genebodyだけではなく、**オリジナルのbedファイル**を利用することもできますので、NGSデータの組み合わせ解析の一つとして取り扱いやすい方法です。  
 
+- [link](http://drive.google.com/drive/search?q=ngsplot)  
+- [Ngsplot-2.47をDL](https://drive.google.com/folderview?id=0B1PVLadG_dCKN1liNFY0MVM1Ulk&usp=sharing)  
+- [Ngsplot用の作成済みgenomeデータベース](https://drive.google.com/folderview?id=0B1PVLadG_dCKNEsybkh5TE9XZ1E&usp=sharing)  
 
-[link](http://drive.google.com/drive/search?q=ngsplot)
-
-[Ngsplot-2.47をDL](https://drive.google.com/folderview?id=0B1PVLadG_dCKN1liNFY0MVM1Ulk&usp=sharing)
-
-[Ngsplot用の作成済みgenomeデータベース](https://drive.google.com/folderview?id=0B1PVLadG_dCKNEsybkh5TE9XZ1E&usp=sharing)
-
->雑感、doMCのパッケージがミラー先によってinstallできない印象がある。
->それ以外は、大きくこけるところは無くinstallできる模様
->R version 3.2.0 (2015-04-16) -- "Full of Ingredients"
-
-####installディレクトリの作成
+> doMCのパッケージがミラー先によってinstallできない印象がある。  
+> それ以外は、大きくこけるところは無くinstallできる模様  
+> R version 3.2.0 (2015-04-16) -- "Full of Ingredients"  
+  
+#### installディレクトリの作成
+---  
 
 ```
 mkdir ~/tools
@@ -25,23 +23,26 @@ cd ~/tools
 tar xzvf ngsplot-2.47.tar.gz
 ```
 
-####pathを通す
+#### pathを通す  
+---  
 
 ```
 echo 'export PATH=~/tools/ngsplot/bin:$PATH' >>~/.bashrc
 echo 'export NGSPLOT=~/tools/ngsplot' >>~/.bashrc
 ```
 
-#####pathを有効にする
+#### pathを有効にする  
+--- 
+
 ```
 source ~/.bashrc
 ```
 
 
 
-####Rのパッケージインストール
-
-####updateもすべてYes、１０分以上かかる
+### Rのパッケージインストール
+---  
+updateもすべてYes、１０分以上かかる   
 
 ```
 source("http://bioconductor.org/biocLite.R")
@@ -54,10 +55,11 @@ biocLite("BSgenome")
 ```
 
 
-#####install時のwarning message
+##### install時のwarning message  
+---   
 
-```
-#####BitSeqがインストールできていない状況、ただしprogramは最終的に動いた。
+```　　
+#BitSeqがインストールできていない状況。ただしprogramは最終的に動いた。　　
 * DONE (GenomeInfoDb)
 
 The downloaded source packages are in
@@ -65,9 +67,10 @@ The downloaded source packages are in
 Warning message:
 In install.packages(update[instlib == l, "Package"], l, contriburl = contriburl,  :
   installation of package ‘BitSeq’ had non-zero exit status
-```
+```　　
 
-#####備考:doMCが入って無いときのエラーメッセージ
+#####　備考:doMCが入っていないときのエラーメッセージ　　　
+---  
 ```
 Loading R libraries..Installing package into ‘/home/iu/R/x86_64-pc-linux-gnu-library/3.2’
 (as ‘lib’ is unspecified)
@@ -80,15 +83,16 @@ In library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = T
 Execution halted
 ```
 
-###pathが通っているか確認
-
+### pathが通っているか確認
+---  
 ```
 iu@bio[ctcf] ngsplotdb.py list                                
 ID   Assembly Species      EnsVer   NPVer    InstalledFeatures            
 hg19 GRCh37   homo_sapiens 74.0     3.0      cgi,exon,genebody,tss,tes 
 ```
 
-###ngsplotにはデフォルトでhg19のゲノム情報が入っている。これを用いて今回のデータを解析してみる。
+### ngsplotにはデフォルトでhg19のゲノム情報が入っている。これを用いて今回のデータを解析してみる。
+---  
 
 ```
 ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
@@ -104,11 +108,12 @@ ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -
  - -FL: ~~カバレッジの計算する際のbinの大きさ~~ FLはフラグメント (Insert)サイズ(3'側に付け足すタグ伸長ため)を入力するところです。
  - -N: Nに数字を指定した場合、 N x FLが上記のLになる。
  
-### 160513追記 -Dオプション
+#### 160513追記 -Dオプション
  - -D: Gene database: ensembl(default), refseq
 
 
-####sortされていないデータを用いたときのエラーメッセージ
+#### 備考: sortされていないデータを用いたときのエラーメッセージ  
+---- 
 
 ```
 [bam_index_build2] fail to index the BAM file.
@@ -120,7 +125,8 @@ Execution halted
 
 
 
-####解析成功時のmessage
+#### 解析成功時のmessage  
+---  
 
 ```
 iu@bio[ctcf] ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
@@ -140,10 +146,14 @@ Wrapping results up...Done
 All done. Cheers!
 ```
 
-####解析結果を比較してみよう
+#### 解析結果を比較してみよう
+---  
+
 [![Gyazo](http://i.gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2.png)](http://gyazo.com/a1c07003e30ce0a3ca54b19cf1c3d6b2)
 
-####比較しやすいように同じplotに２つ描く
+#### 比較しやすいように同じplotに２つ描く方法
+---  
+対象となるデータのリスト（list.txt）を作成し、オプションーCで読み込む。  
 
 ```
 ##ファイルリストを作成する 
@@ -157,14 +167,15 @@ ngs.plot.r -G hg19 -R genebody -C list.txt -O CTCFandCtrlgenebody -L 4000 -FL 20
 [![Gyazo](http://i.gyazo.com/45292ef35c1f9e881934bcfcc9842374.png)](http://gyazo.com/45292ef35c1f9e881934bcfcc9842374)
 
 
-##アンカーデータを指定する方法
+## アンカーデータを指定する方法  
+---
 
-TSSやgenebodyだけでは面白くない。そんなあなたには、オリジナルのアンカーデータをbed fileで与える方法もあります。とても簡単で、アンカーファイルとして、bed形式のデータがあればOKです。たとえば、MACSで得られる**summitファイル**を中心とすれば、MACSにかけたChIP-seqデータの転写因子結合中心と、他のNGSデータ（ヒストン修飾）のゲノム領域などをその距離の相関として見る事ができるはずです。
+TSSやgenebodyだけでは面白くない。そんなあなたには、オリジナルのアンカーデータをbed fileで与える方法もあります。とても簡単で、アンカーファイルとして、bed形式のデータがあればOKです。たとえば、MACSで得られる**summitファイル**を中心とすれば、MACSにかけたChIP-seqデータの転写因子結合中心と、他のNGSデータ（ヒストン修飾）のゲノム領域などをその距離の相関として見る事ができるはずです。  
 
-例:anchor.bedファイルを準備した場合
+例:anchor.bedファイルを準備した場合   
 
-- "-E"で指定します。
-- CTCFのtag分布をanchor周りのデータを計算します。
+- "-E"でanchor.bedファイルを指定します。  
+- CTCFのtag分布をanchor周りのデータを計算します。  
 
 ```
 ngs.plot.r -G hg19 -R bed -E anchor.bed -C ~/CTCF.sort.bam -O CTCF.distribution -T CTCF -L 3000 -FL 100 
