@@ -1,31 +1,29 @@
-#Ngsplotの出力データからの統合化プロセス
+#　Ngsplotの出力データからの統合化プロセス
 
 Ngsplotを行うと、zipファイルで出力されますので、解凍すると中にheatmapを作成する時に利用したRデータがそのまま保存されています。このデータを利用して、heatmapで割り当てたgenebody-ChIPpeakの関係を抽出することが可能です。
 
 
 
-##NGSplotデータを作成する
+##　NGSplotデータを作成する
 
-####list.txtを作成##################################
+list.txtを作成　　
 > echo 'Ctrl.drm.blst.rmsk.bam	-1	"Ctrl"'>K9K14list.txt  
 > echo 'TSA1.drm.blst.rmsk.bam	-1	"TSA1"'>>K9K14list.txt  
 > echo 'SAHA1.drm.blst.rmsk.bam	-1	"SAHA1"'>>K9K14list.txt  
 >ngs.plot.r -G hg19 -R genebody -C K9K14list.txt -O H3K9K14Acpeaks -L 4000 -FL 200  
+　　
+H3K4K14Acpeaks.zipが生成されているので解凍　　
 
-H3K4K14Acpeaks.zipが生成されているので解凍
-
-```
-#H3K4K14Acpeaks.zipを解凍
+```　　
+#H3K4K14Acpeaks.zipを解凍　　
 unzip H3K4K14Acpeaks.zip
-```
+```　　
 [![https://gyazo.com/b03cdeffb4ff3b477c10400cfe0d5899](https://i.gyazo.com/b03cdeffb4ff3b477c10400cfe0d5899.png)](https://gyazo.com/b03cdeffb4ff3b477c10400cfe0d5899)
 
 
-R起動して、このなかにあるheatmap.Rデータを読み込む
-
-
-
-```
+R起動して、このなかにあるheatmap.Rデータを読み込む　　
+　　
+```　　
 
 #dataオブジェクトにどんなものがあるかを確認
 > ls()
