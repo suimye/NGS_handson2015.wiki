@@ -29,36 +29,29 @@ tar xzvf ngsplot-2.47.tar.gz
 ```
 echo 'export PATH=~/tools/ngsplot/bin:$PATH' >>~/.bashrc
 echo 'export NGSPLOT=~/tools/ngsplot' >>~/.bashrc
-```
-
-#### pathを有効にする  
---- 
+source ~/.bashrc　　#PATHを有効にする。
 
 ```
-source ~/.bashrc
-```
 
 
-
-### Rのパッケージインストール
+### Rのパッケージインストール　　　
 ---  
+
 updateもすべてYes、１０分以上かかる   
 
-```
+```  
 source("http://bioconductor.org/biocLite.R")
 install.packages("doMC") #ミラー選択によってDLできないことがあるのでできなかった場合はミラーを変えて最トライ。
 biocLite("caTools", dep=T)
 install.packages("utils", dep=T)　#R3.0以降はutilsは、必要ない
 biocLite("ShortRead")
-biocLite("BSgenome")
-
-```
-
-
-##### install時のwarning message  
----   
-
+biocLite("BSgenome")  
 ```　　
+
+
+install時のwarning message    
+
+```　　　
 #BitSeqがインストールできていない状況。ただしprogramは最終的に動いた。　　
 * DONE (GenomeInfoDb)
 
@@ -67,11 +60,13 @@ The downloaded source packages are in
 Warning message:
 In install.packages(update[instlib == l, "Package"], l, contriburl = contriburl,  :
   installation of package ‘BitSeq’ had non-zero exit status
+
 ```　　
 
-#####　備考:doMCが入っていないときのエラーメッセージ　　　
----  
-```
+備考:doMCが入っていないときのエラーメッセージ　　　  
+
+```　　
+
 Loading R libraries..Installing package into ‘/home/iu/R/x86_64-pc-linux-gnu-library/3.2’
 (as ‘lib’ is unspecified)
 Error in contrib.url(repos, type) : 
@@ -81,6 +76,7 @@ In addition: Warning message:
 In library(package, lib.loc = lib.loc, character.only = TRUE, logical.return = TRUE,  :
   there is no package called ‘doMC’
 Execution halted
+
 ```
 
 ### pathが通っているか確認
