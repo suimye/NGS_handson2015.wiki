@@ -24,7 +24,8 @@ tar xzvf ngsplot-2.47.tar.gz
 
 #### pathを通す  
 
-```
+```  
+
 echo 'export PATH=~/tools/ngsplot/bin:$PATH' >>~/.bashrc
 echo 'export NGSPLOT=~/tools/ngsplot' >>~/.bashrc
 source ~/.bashrc　　#PATHを有効にする。
@@ -37,6 +38,7 @@ source ~/.bashrc　　#PATHを有効にする。
 updateもすべてYes、１０分以上かかる   
 
 ```  
+
 source("http://bioconductor.org/biocLite.R")
 install.packages("doMC") #ミラー選択によってDLできないことがあるのでできなかった場合はミラーを変えて最トライ。
 biocLite("caTools", dep=T)
@@ -50,6 +52,7 @@ biocLite("BSgenome")
 install時のwarning message    
 
 ```　　　
+
 #BitSeqがインストールできていない状況。ただしprogramは最終的に動いた。　　
 * DONE (GenomeInfoDb)
 
