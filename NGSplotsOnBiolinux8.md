@@ -14,13 +14,15 @@ NGSplotを利用する最大のオススメポイントは、アンカーとす�
   
 #### installディレクトリの作成  
 
-```
+```  
+
 mkdir ~/tools
 mv ~/Downloads/ ~/tools
 cd ~/tools
 #解凍
 tar xzvf ngsplot-2.47.tar.gz
-```
+
+```  
 
 #### pathを通す  
 
