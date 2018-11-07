@@ -34,16 +34,16 @@ source ~/.bashrc　　#PATHを有効にする。
 
 
 ### Rのパッケージインストール　　　
-
-updateもすべてYes、１０分以上かかる   
+updateもすべてYesにすると１０分以上かかります。  
+ 
 
 ```  
 
 source("http://bioconductor.org/biocLite.R")
-install.packages("doMC") #ミラー選択によってDLできないことがあるのでできなかった場合はミラーを変えて最トライ。
-biocLite("caTools", dep=T)
-install.packages("utils", dep=T)　#R3.0以降はutilsは、必要ない
-biocLite("ShortRead")
+install.packages("doMC") #ミラー選択によってDLできないことがあるのでできなかった場合はミラーを変えて最トライ。  
+biocLite("caTools", dep=T)  
+install.packages("utils", dep=T)　#R3.0以降はutilsは、必要ない  
+biocLite("ShortRead")  
 biocLite("BSgenome")  
 
 ```　　
