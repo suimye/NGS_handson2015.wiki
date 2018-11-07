@@ -12,8 +12,7 @@ NGSplotを利用する最大のオススメポイントは、アンカーとす�
 > それ以外は、大きくこけるところは無くinstallできる模様  
 > R version 3.2.0 (2015-04-16) -- "Full of Ingredients"  
   
-#### installディレクトリの作成
----  
+#### installディレクトリの作成  
 
 ```
 mkdir ~/tools
@@ -24,7 +23,6 @@ tar xzvf ngsplot-2.47.tar.gz
 ```
 
 #### pathを通す  
----  
 
 ```
 echo 'export PATH=~/tools/ngsplot/bin:$PATH' >>~/.bashrc
@@ -35,7 +33,6 @@ source ~/.bashrc　　#PATHを有効にする。
 
 
 ### Rのパッケージインストール　　　
----  
 
 updateもすべてYes、１０分以上かかる   
 
@@ -46,6 +43,7 @@ biocLite("caTools", dep=T)
 install.packages("utils", dep=T)　#R3.0以降はutilsは、必要ない
 biocLite("ShortRead")
 biocLite("BSgenome")  
+
 ```　　
 
 
@@ -80,7 +78,8 @@ Execution halted
 ```
 
 ### pathが通っているか確認
----  
+
+ 
 ```
 iu@bio[ctcf] ngsplotdb.py list                                
 ID   Assembly Species      EnsVer   NPVer    InstalledFeatures            
@@ -88,13 +87,14 @@ hg19 GRCh37   homo_sapiens 74.0     3.0      cgi,exon,genebody,tss,tes
 ```
 
 ### ngsplotにはデフォルトでhg19のゲノム情報が入っている。これを用いて今回のデータを解析してみる。
----  
 
 ```
 ngs.plot.r -G hg19 -R genebody -C sample.uq.sort.bam -O CTCF.genebody -T CTCF -L 3000 -FL 200
 ngs.plot.r -G hg19 -R genebody -C input.uq.sort.bam -O input.genebody -T input -L 3000 -FL 200
 
-```
+```  
+
+
  - -G: ゲノム(専用のデータがGDriveに落ちてる)
  - -R: 解析region、いろいろ選べる。
  - -C: 解析対象のbamファイル
