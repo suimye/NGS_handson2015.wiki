@@ -1,11 +1,9 @@
 ## 2. ChIP-seqデータのGEOからの取得方法  
-論文から、GSEナンバーをcheck。GEOから検索します。
-今回は、SoufiらのiPS細胞に関する2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）から**Oct4のChIP-seqデータに興味をもった**と仮定して、データを取得してみましょう。
+論文からGSEナンバーをcheckして、GEOから検索します。今回は、SoufiらのiPS細胞に関する2012年の論文（Facilitators and Impediments of the Pluripotency Reprogramming Factors' Initial Engagement with the Genome）から**Oct4のChIP-seqデータに興味をもった**と仮定して、データを取得してみましょう。
 [![Gyazo](http://i.gyazo.com/7c5cbbc731f0cecf4aabbede890d4214.png)](http://gyazo.com/7c5cbbc731f0cecf4aabbede890d4214)
 文献の中には、GSEナンバーが書いてあります。
 [![Gyazo](http://i.gyazo.com/363b31fd3448c9d967c745a227a69d12.png)](http://gyazo.com/363b31fd3448c9d967c745a227a69d12)
-このように、GSEナンバーを元に必要なデータをたどる方が確実に目標に近づくため大変オススメです
-（文献をしっかり読んで、再解析のデータがどのようなデータとして得られるかを予想しておくことは重要）。
+このように、論文に記載されているGSEナンバーを元に必要なデータをたどる方法は、再解析からどのような結果が期待できるのかを、あらかじめ文献をしっかり読んだ上で推測することができるので、お勧めの方法です。
 
 ###GEOでの検索
 では、NCBIの遺伝子発現オムニバスGEO, GEOのデータセット検索にアクセスしてみましょう。
@@ -18,7 +16,7 @@
 ところが、目的のSoufiらの論文に１ページ目ではたどり着けません。2012年の論文は現在から既に5年が経過しているために、押し流されているので、やはりもっと限定的なキーワードがよいということです。では次に、GSEナンバーに基づいてみましょう。
 [![Gyazo](http://i.gyazo.com/3da37b3105da769e3a42a0e858c9feca.png)](http://gyazo.com/3da37b3105da769e3a42a0e858c9feca)
 
-見事に一撃必殺です。topヒットをクリックしてください。
+topヒットをクリックしてください。
 
 [![Gyazo](http://i.gyazo.com/43f9f7c5f15d17cb07e2b862343fbdbc.png)](http://gyazo.com/43f9f7c5f15d17cb07e2b862343fbdbc)
 GSEはSeriesAccessionなので、その論文の著者がGEOにシリーズとして登録しているデータのデータの概要（アブストラクト）を出してくれています。再解析をするときは、**最低でもこの内容に目を通すことが重要です。**
