@@ -5,7 +5,7 @@
 ノイズフィルタリングを行った前と後のデータでpeak callの結果を比較しましょう!!!
 
 
-###3.1 早速 MACSをかけてみる
+### 3.1 早速 MACSをかけてみる
 ```
 #ノイズフィルタリング後のデータ
 macs14 -t sample.uq.drm.rmsk.bam  --name=sample -c input.uq.drm.rmsk.bam -f BAM -g hs -- wig
@@ -73,7 +73,7 @@ bedファイルはIGVでのpeak位置確認や、その他の解析のために�
 
 
 ---
-###3.2 Rを使ってMACSで行ったtag-shift peakのモデルの具合をcheckする
+### 3.2 Rを使ってMACSで行ったtag-shift peakのモデルの具合をcheckする
 
 ```
 R --vanilla < sample_before_model.r
@@ -83,7 +83,7 @@ R --vanilla < sample_before_model.r
 [![Gyazo](http://i.gyazo.com/ab8c847487de702db9e89ef8bf04e8e2.png)](http://gyazo.com/ab8c847487de702db9e89ef8bf04e8e2)
 
 
-###Peakを拾って、詳細な解析のための下準備をする
+### Peakを拾って、詳細な解析のための下準備をする
 **今回はscoreの高い順番に50 peakを取得**
 
 
@@ -115,13 +115,14 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 
 
-#4. タンパク質-DNA結合領域(Peak)の配列解析
-
-####1. IGVを使って、個々にしらべる。
-####2. top100を使って、motif discoveryをする。
+## タンパク質-DNA結合領域(Peak)の配列解析
 
 
-##4.1 champion peakのTFBS searchをやってみよう
+1. IGVを使って、個々にしらべる。
+2. top100を使って、motif discoveryをする。
+
+
+## 4.1 champion peakのTFBS searchをやってみよう
 
 - どうやら、MA_662がNo.1らしい。
 - IGVでMACS\_peak\_662をsearch.
@@ -140,7 +141,7 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 ---
 
-###TFBS search (簡易版、検索する転写因子が決まっている場合)
+### TFBS search (簡易版、検索する転写因子が決まっている場合)
 
 - [physbinder](http://bioit.dmbr.ugent.be/physbinder/index.php)にアクセス 
 -  Use Methodを選択。
@@ -161,20 +162,20 @@ head -n50 sample_peaks.sort.bed >top50.bed
 
 ---
 
-##4.2 motif discovery analysis
+## 4.2 motif discovery analysis
 motif discovery analysisでは、得られたDNA配列からTFBS searchよりも発見的に配列の規則を見つけ出す手法
 
 1. Peak Callで得られたbedファイルから、fastaファイルを作成する
 2. fastaファイルをmulti fastaにする
 3. MEME-ChIPを使って、motif探索を行う
 
-###databaseの作成
+### databaseの作成
 ```
 makeblastdb -in hg19_chr17.fa -out hg19_chr17.fa -dbtype nucl -parse_seqids
 
 ```
 
-###fastaファイルを作るための整形
+### fastaファイルを作るための整形
 
 ```
 #summitは、領域が小さいので、前後20bpほど追加する。
@@ -222,7 +223,7 @@ iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
 
 ```
 
-###MEME-ChIP
+### MEME-ChIP
 [MEME-ChIP](http://meme.ebi.edu.au/meme/doc/meme-chip.html)へアクセスする
 
 [![Gyazo](http://i.gyazo.com/7188aeee17e5b3ee5872fa2f3a213828.png)](http://gyazo.com/7188aeee17e5b3ee5872fa2f3a213828)
@@ -240,7 +241,7 @@ iu@bio[tutorial150806] rm -f peak_*                [ 1:29午前]
 - How many sites per motif is acceptable?
    - 発見したmotifが利用している配列の数
 
-####結果の画面
+#### 結果の画面
 [![Gyazo](http://i.gyazo.com/b399a70e72a733ff902b4c57887c4fad.png)](http://gyazo.com/b399a70e72a733ff902b4c57887c4fad)
 
 - download、もしくはhtmlで結果をみてみる。
