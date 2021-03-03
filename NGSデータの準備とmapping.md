@@ -145,15 +145,16 @@ iu@bio[tutorial150806] bowtie2 -p4 -N0 -x ./hg19_chr17/hg19_chr17 sample.q1.fast
 ```
 ---
 
-###裏課題
+**裏課題**
 
 暇なひと（上級者）は、sample.un.outのデータからどんな塩基配列がmapされなかったか調べてみよう。
 
-#### - software
+#### - softwareを使う
 
 [DeconSeq](http://sourceforge.net/projects/deconseq/files/)
 
-#### - 地味にやる
+#### - 地味にやる場合
+fastaファイルを生成して、各種相同性検索のプログラムを実行する
 
 ```
 wget "https://raw.githubusercontent.com/jimhester/fasta_utilities/master/scripts/fastq2fasta.pl"
@@ -165,10 +166,10 @@ wget "https://raw.githubusercontent.com/jimhester/fasta_utilities/master/scripts
 ---
 
 
-#####samファイルの中身を覗いてみてみよう。
-先頭から五行表示
+##### mapping結果であるsamファイルの中身を覗いてみてみよう。
 
 ```
+# 先頭から五行表示する
 iu@bio[tutorial150806] head -n5 sample.sam           [12:12午前]
 ```
 ```
@@ -197,10 +198,10 @@ The SAMファイルの情報一覧:
  - Read Quality
  - Program specific Flags (i.e. HI:i:0, MD:Z:66G6, etc.)
 
-###2. データの変換操作とクレンジング
+### 2. データの変換操作とクレンジング
 
-####XSの情報を使って、データをクレンジング
-ゲノムに複数アライメントされうるreadは、どこのゲノム領域を読んだ配列か不確かなので、不確かな情報は除外しておく。
+#### XSの情報を使って、データをクレンジング
+ゲノムに複数箇所アライメントされたreadは、どこのゲノム領域を読んだ配列か不確かなので除外する操作。
 
 ```
 #クレンジングする前
@@ -232,7 +233,7 @@ cat input.header.txt input.sam.old >input.uq.sam
 ```
 
 
-####samからbamファイルへの変換
+#### samからbamファイルへの変換
 samファイルのバイナリー形式であるbamファイルへ変換する。
 
 ```
@@ -284,11 +285,10 @@ Runtime.totalMemory()=512753664
 
 ```
 
-####積極的にオススメ: blacklistを使ったartifact配列除去
-ChIP-seq解析で高頻度にみつかるゲノム領域が[blacklistとして公開](https://sites.google.com/site/anshulkundaje/projects/blacklists)されている。「InputやIgGコントロールを利用しているから後から除くので安心」などと思わずに、私は先に除くことをお勧めする。経験上そのような部分はInput, IgGコントロールをbackgroundに用いてもpeak callされる。理由は正確に分からないが、おそらくsonicationの不均一biasや、technicalなbiasと思われる。
+#### 積極的にオススメ: blacklistを使ったartifact配列除去
+ChIP-seq解析で高頻度にみつかるゲノム領域が[blacklistとして公開](https://sites.google.com/site/anshulkundaje/projects/blacklists)されている。「InputやIgGコントロールを利用しているから後から除くので安心」などと思わずに、私は先に除くことをお勧めする。経験上そのような部分はInput, IgGコントロールをbackgroundに用いてもpeak callされる。理由は正確に分からないが、塩基バイアスが激しく、とても抗体によるenrichmentとは考えられない領域が多い。おそらくsonicationの不均一biasや、technicalなbiasではないかと考えている。
 
 除去方法はintersectBed等を用いる。
-
 
 ```
 
@@ -297,9 +297,9 @@ intersectBed -abam sample.uq.sort.bam -b wgEncodeDacMapabilityConsensusExcludabl
 ```
 
 
-####Optional: bamファイルから、ゲノム上のrepeat領域を除く
-ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
-ただし、転写因子によってはrepeat領域にpeakをもつ場合や、promoter領域などにCpGアイランドがある場合に、このfilteringが強烈すぎる場合がある。peakを眺めつつ除去するか否かは判断する必要がある。
+#### Optional: bamファイルから、ゲノム上のrepeat領域を除く
+ChIP-seqデータはゲノムDNAをシェアリングしているので、ホモポリマーをはじめとしたGCリッチな配列や繰り返し配列が検出されやすい。こういった領域の場合、通常のChIP-seq peakのようにはならず、崩れた汚い山になっていることが多い。そこで、reapeatに結合性のタンパク質の場合を除き、reapeat配列にマップされたのリードをあらかじめ除去しておく。
+ただし、転写因子によってはrepeat領域に結合性をもつ場合や、promoter領域などにCpGアイランドがある場合に、このfilteringが強烈すぎる場合がある。peakを眺めつつ除去するのが適切か否かは判断する必要がある。これを行う前には、MarkDuplicatesなどのPCR duplicatesを除去しておくと、ある程度このようなartifactは考えなくてよいので、MarkDuplicatesを必ず行った上で判断するとよい。
 
 - [UCSCからリピート配列のBED配列の取得](https://github.com/suimye/NGS_handson2015/wiki/repeat-region-from-UCSC_table_browser)。
 
