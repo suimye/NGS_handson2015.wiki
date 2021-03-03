@@ -1,13 +1,13 @@
 
 ----
 
-###実習環境の準備
+### 実習環境の準備
 あらかじめ解析データを入れるフォルダを作成しましょう。
 
 ```
-#実習フォルダの作成
+# 実習フォルダの作成
 mkdir ~/tutorial150806 
-#フォルダへ移動
+# フォルダへ移動
 cd  ~/tutorial150806 
 
 ```
@@ -21,7 +21,7 @@ google drive,dropboxに置いてあります。
 [DLサイト1](http://tinyurl.com/gqqbahb)
 [DLサイト4](http://data.dbcls.jp/~inutano/kaeru)
 
-###データ移動させ解凍しておく
+### データ移動させ解凍しておく
 ダウンロードできたかどうかは、ブラウザの右上にあるDownloadsをクリックすると確認できます。ダウンロード完了後、以下のコマンドを実行して解凍してください。
 
 ```
@@ -39,9 +39,9 @@ gzip -d nazo.fastq.gz
 ```
 ---
 
-##0. 今回のデータの取得とクオリティcheck
+## 0. 今回のデータの取得とクオリティcheck
 
-fastqファイルを取得したら、shell環境で念のために中身のデータを確認してみる（head commandの復習: 中身をheadコマンドで確認してみる）。
+fastqファイルを取得後に、中身のデータをターミナル画面で確認する（head commandの復習: 中身をheadコマンドで確認してみる）。
 
 ```
 head sample.fastq           
@@ -61,29 +61,28 @@ TAAGCCCCTTCTCTTAGGATTTATAACCTCATCACT
 ```
 
 
-####Phred scoreに基づくsequencing qualityのチェックをしてみよう
+#### Phred scoreに基づくsequencing qualityのチェックをしてみよう
 
-####fastqcコマンドを使って、クオリティをcheckする。
-まず出力先のディレクトリを作成し、fastqcを行う(出力ディレクトリーには、日付を入れよう！)。
+fastqcコマンドを使って、クオリティをcheckします。出力先のディレクトリを作成した後、fastqcを行います(出力ディレクトリーには、日付を入れよう！)。
 
 ```
 mkdir sample_qc1/
-fastqc -o sample_qc1/ sample.fastq
+fastqc -o sample_qc1_210305/ sample.fastq
 
 mkdir input_qc1/
-fastqc -o input_qc1/ input.fastq
+fastqc -o input_qc1_210305/ input.fastq
 
 ```
 
-####fastqx_toolkitを使ったQCフィルタリング
-QV>=20以上が80%あるreadを残す
+#### fastqx_toolkitを使ったQCフィルタリング
+QV>=20以上の塩基が80%あるreadを残すフィルタリングを実施する。
 
 ```
 fastq_quality_filter -q 20 -p 80 -Q33 -i sample.fastq -o sample.q1.fastq
 fastq_quality_filter -q 20 -p 80 -Q33 -i input.fastq -o input.q1.fastq
 ```
 
-先ほどと同様に品質評価を行い、filtering前とfiltering後を比較してみる。
+先ほどと同様にfastqcによる品質評価を行い、filtering前とfiltering後を比較してみてください。
 
 ```
 mkdir sample_q1_qcout/
@@ -93,7 +92,7 @@ fastqc -o input_q1_qcout/ input.q1.fastq
 
 ```
 
-###結果のhtmlファイルをクリック
+結果のHTMLファイルをクリックすると品質評価の図をみることができる。
 
 
 1. リード長に伴うシーケンシングスコアの推移の比較
